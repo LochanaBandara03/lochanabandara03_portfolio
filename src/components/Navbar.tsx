@@ -2,8 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { FiMenu, FiX, FiSun, FiMoon } from 'react-icons/fi'
-import { useTheme } from './ThemeProvider'
+import { FiMenu, FiX } from 'react-icons/fi'
 
 const navItems = [
   { name: 'Home', href: '#home' },
@@ -17,7 +16,6 @@ const navItems = [
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const { theme, toggleTheme } = useTheme()
 
   useEffect(() => {
     const handleScroll = () => {
@@ -73,43 +71,10 @@ export default function Navbar() {
             >
               Hire Me
             </motion.a>
-            
-            {/* Theme Toggle */}
-            <motion.button
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-              onClick={toggleTheme}
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
-              className="p-2 glass rounded-full hover:bg-white/10 transition-all duration-300"
-              aria-label="Toggle theme"
-            >
-              {theme === 'dark' ? (
-                <FiSun className="w-5 h-5 text-yellow-400" />
-              ) : (
-                <FiMoon className="w-5 h-5 text-slate-700" />
-              )}
-            </motion.button>
           </div>
 
           {/* Mobile Menu Button */}
           <div className="md:hidden flex items-center gap-3 relative z-50">
-            <button
-              onClick={toggleTheme}
-              className="p-3 rounded-full border border-white/20 touch-manipulation"
-              aria-label="Toggle theme"
-              style={{ 
-                WebkitTapHighlightColor: 'transparent',
-                backgroundColor: 'rgba(255, 255, 255, 0.1)',
-              }}
-            >
-              {theme === 'dark' ? (
-                <FiSun className="w-5 h-5 text-yellow-400" />
-              ) : (
-                <FiMoon className="w-5 h-5 text-slate-700" />
-              )}
-            </button>
             <button
               className="p-3 rounded-full border border-white/20 touch-manipulation"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}

@@ -2,28 +2,32 @@
 
 import { motion } from 'framer-motion'
 import { 
-  SiReact, SiJavascript, SiHtml5, SiCss3,
-  SiTailwindcss, SiPython, SiCplusplus,
+  SiPython, SiCplusplus,
   SiNumpy, SiPandas, SiScikitlearn,
-  SiPytorch, SiTensorflow, SiGit
+  SiTensorflow, SiDocker
 } from 'react-icons/si'
-import { FaJava } from 'react-icons/fa'
+import { 
+  SiStreamlit,
+  SiFastapi,
+  SiMlflow
+} from 'react-icons/si'
+import { FaChartLine } from 'react-icons/fa'
 
 const skills = [
-  { name: 'HTML', icon: SiHtml5, color: '#E34F26', level: 90 },
-  { name: 'CSS', icon: SiCss3, color: '#1572B6', level: 85 },
-  { name: 'JavaScript', icon: SiJavascript, color: '#F7DF1E', level: 85 },
-  { name: 'React', icon: SiReact, color: '#61DAFB', level: 80 },
-  { name: 'Tailwind CSS', icon: SiTailwindcss, color: '#06B6D4', level: 85 },
-  { name: 'Java', icon: FaJava, color: '#007396', level: 75 },
-  { name: 'Python', icon: SiPython, color: '#3776AB', level: 85 },
+  { name: 'Python', icon: SiPython, color: '#3776AB', level: 90 },
   { name: 'C++', icon: SiCplusplus, color: '#00599C', level: 70 },
-  { name: 'NumPy', icon: SiNumpy, color: '#013243', level: 75 },
-  { name: 'Pandas', icon: SiPandas, color: '#150458', level: 75 },
-  { name: 'Scikit-learn', icon: SiScikitlearn, color: '#F7931E', level: 70 },
-  { name: 'PyTorch', icon: SiPytorch, color: '#EE4C2C', level: 65 },
-  { name: 'TensorFlow', icon: SiTensorflow, color: '#FF6F00', level: 65 },
-  { name: 'Git', icon: SiGit, color: '#F05032', level: 80 },
+  { name: 'Matlab', icon: FaChartLine, color: '#0076A8', level: 80 },
+  { name: 'NumPy', icon: SiNumpy, color: '#013243', level: 80 },
+  { name: 'Pandas', icon: SiPandas, color: '#150458', level: 80 },
+  { name: 'Matplotlib', icon: FaChartLine, color: '#11557C', level: 80 },
+  { name: 'Scikit-learn', icon: SiScikitlearn, color: '#F7931E', level: 80 },
+  { name: 'TensorFlow', icon: SiTensorflow, color: '#FF6F00', level: 70 },
+  { name: 'LangChain', icon: SiPython, color: '#1C3C3A', level: 70 },
+  { name: 'Hugging Face', icon: SiPython, color: '#FFD21E', level: 70 },
+  { name: 'Streamlit', icon: SiStreamlit, color: '#FF2B2B', level: 70 },
+  { name: 'FastAPI', icon: SiFastapi, color: '#009688', level: 60 },
+  { name: 'Docker', icon: SiDocker, color: '#2496ED', level: 50 },
+  { name: 'MLflow', icon: SiMlflow, color: '#0194E2', level: 50 },
 ]
 
 export default function Skills() {

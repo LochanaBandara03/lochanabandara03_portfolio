@@ -38,7 +38,7 @@ export default function About() {
                   <div className="text-center p-4 sm:p-6 md:p-8">
                     <div className="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 mx-auto rounded-full overflow-hidden mb-4 sm:mb-6 ring-4 ring-primary/30">
                       <Image
-                        src="https://lochanabandara.vercel.app/static/media/profile-photo.9a36113c8b1815d1432b.jpg"
+                        src="/Profile Picture.jpg"
                         alt="Lochana Bandara"
                         width={192}
                         height={192}
@@ -65,9 +65,9 @@ export default function About() {
             </h3>
             
             <p className="text-gray-400 mb-4 sm:mb-6 leading-relaxed text-sm sm:text-base">
-              Highly motivated and results-driven second-year Computer Engineering
+              Highly motivated and results-driven third-year Computer Engineering
               undergraduate at the Faculty of Engineering, University of Sri Jayewardenepura, 
-              with a strong foundation in Full Stack Development, Machine Learning, and Generative AI.
+              with a strong foundation in Full Stack Development, Machine Learning and Generative AI.
             </p>
             
             <p className="text-gray-400 mb-4 sm:mb-6 leading-relaxed text-sm sm:text-base">

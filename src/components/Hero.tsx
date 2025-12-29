@@ -100,7 +100,7 @@ export default function Hero() {
             </a>
             <a
               href="#about"
-              className="px-6 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-indigo-600 to-blue-600 rounded-full font-medium hover:opacity-90 transition-opacity text-center text-sm sm:text-base"
+              className="px-6 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-primary to-secondary rounded-full font-medium hover:opacity-90 transition-opacity text-center text-sm sm:text-base"
             >
               Download CV
             </a>

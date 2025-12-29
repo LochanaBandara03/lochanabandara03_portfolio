@@ -6,7 +6,43 @@ import Image from 'next/image'
 
 const projects = [
   {
-    title: 'AI Assistant Based on Constitution of Sri Lanka',
+    title: 'Tea Leaf Disease Detection Using Deep Learning',
+    description: 'Designed a CNN-based system for accurate tea leaf disease detection, leveraging data augmentation and image preprocessing to enhance model performance. Developed a real-time disease prediction web app using Streamlit.',
+    image: '/tea-leaf-detection.png',
+    tags: ['Python', 'TensorFlow', 'OpenCV', 'Streamlit', 'NumPy', 'Matplotlib'],
+    github: '',
+    live: '',
+    featured: true,
+  },
+  {
+    title: 'End-to-End ML Pipeline - Network Threat Detection',
+    description: 'Developed an end-to-end ML pipeline for real-time phishing detection, performing feature engineering, model training, and evaluation to optimize accuracy. Deployed scalable FastAPI endpoints with Docker for instant threat classification.',
+    image: '/threat-detection.png',
+    tags: ['Python', 'Scikit-learn', 'FastAPI', 'Docker', 'MongoDB', 'MLflow'],
+    github: '',
+    live: '',
+    featured: true,
+  },
+  {
+    title: 'LSTM-Based Next Word Prediction System',
+    description: 'Trained LSTM/GRU models on Shakespeare\'s Hamlet for context-aware next-word prediction, applying NLP preprocessing techniques with NLTK. Developed an interactive Streamlit app for real-time word prediction.',
+    image: '/word-prediction.png',
+    tags: ['TensorFlow', 'LSTM/GRU', 'Python', 'NLTK', 'Streamlit', 'NumPy'],
+    github: '',
+    live: '',
+    featured: true,
+  },
+  {
+    title: 'Student Exam Performance Predictor',
+    description: 'Built and optimized a ML pipeline to predict student math scores using regression models. Deployed the model with FastAPI and Streamlit for real-time predictions.',
+    image: '/student-predictor.png',
+    tags: ['Python', 'Scikit-learn', 'Streamlit', 'NumPy', 'FastAPI'],
+    github: '',
+    live: '',
+    featured: false,
+  },
+  {
+    title: 'RAG-Based AI Assistant on Constitution of Sri Lanka',
     description: 'Built an AI assistant to deliver accurate, source-backed answers to complex legal questions without reading entire legal documents, enhancing legal accessibility.',
     image: '/ai-assistant.png',
     tags: ['RAG', 'LangChain', 'ChromaDB', 'LLaMA 3.2', 'Ollama'],
@@ -15,22 +51,13 @@ const projects = [
     featured: true,
   },
   {
-    title: 'Smart Traffic Management System',
-    description: 'Optimized traffic flow using Machine Learning and Computer Vision. Built with YOLOv5 for real-time vehicle detection and traffic analysis.',
+    title: 'Smart Traffic Light Management System',
+    description: 'Built a real-time AI traffic control system to reduce urban congestion. Demonstrates team collaboration in building an AI-driven traffic management system using advanced computer vision and ML techniques.',
     image: '/traffic-management.png',
-    tags: ['YOLOv5', 'TensorFlow', 'Python', 'Computer Vision'],
+    tags: ['YOLOv5', 'Computer Vision', 'Machine Learning', 'Python', 'PyQt5', 'Streamlit'],
     github: 'https://github.com/LochanaBandara03/Traffic-management-system',
     live: '',
-    featured: true,
-  },
-  {
-    title: 'Heart Disease Classification',
-    description: 'Classification of heart disease using Machine Learning algorithms. Data analysis and visualization with comprehensive model evaluation.',
-    image: '/heart-classification.png',
-    tags: ['Python', 'Pandas', 'Matplotlib', 'Scikit-learn'],
-    github: 'https://github.com/LochanaBandara03/Heart-disease-classification',
-    live: '',
-    featured: true,
+    featured: false,
   },
 ]
 
@@ -61,7 +88,7 @@ export default function Projects() {
 
         {/* Featured Projects */}
         <div className="space-y-24 mb-24">
-          {projects.filter(p => p.featured).map((project, index) => (
+          {projects.map((project, index) => (
             <motion.div
               key={project.title}
               initial={{ opacity: 0, y: 50 }}
