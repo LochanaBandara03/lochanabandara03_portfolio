@@ -9,6 +9,24 @@ const EASE = [0.22, 1, 0.36, 1] as const
 const projects = [
   {
     index: '01',
+    title: 'Vouch AI — Multi-Agent Financial Audit System',
+    description:
+      'LangGraph procure-to-pay audit workflow combining deterministic pandas rule detection with local FastEmbed + Chroma policy citation and Postgres-checkpointed human-in-the-loop review gates.',
+    image: '/projects/vouch-ai.jpg',
+    tags: [
+      'LangGraph',
+      'FastAPI',
+      'PostgreSQL',
+      'pandas',
+      'FastEmbed',
+      'ChromaDB',
+      'Next.js 15',
+      'Supabase',
+    ],
+    github: 'https://github.com/LochanaBandara03/Vouch-AI',
+  },
+  {
+    index: '02',
     title: 'RAG-Based AI Assistant on Constitution of Sri Lanka',
     description:
       'Built a retrieval-augmented AI assistant delivering source-backed answers to complex constitutional and legal questions without manually reading entire legal documents.',
@@ -17,7 +35,7 @@ const projects = [
     github: '',
   },
   {
-    index: '02',
+    index: '03',
     title: 'Smart Traffic Light Management System',
     description:
       'Engineered a real-time AI traffic control system using computer vision and machine learning to reduce urban intersection congestion through dynamic signal timing.',
@@ -26,7 +44,7 @@ const projects = [
     github: 'https://github.com/LochanaBandara03/Traffic-management-system',
   },
   {
-    index: '03',
+    index: '04',
     title: 'LSTM-Based Next Word Prediction System',
     description:
       "Trained LSTM and GRU sequence models on Shakespeare's Hamlet for context-aware next-word prediction with NLTK preprocessing and an interactive Streamlit interface.",
@@ -61,8 +79,8 @@ export default function Projects() {
               Engineering Projects
             </h2>
             <p className="text-base text-ink-muted mt-3 max-w-xl">
-              Selected AI, computer vision, and sequence modeling systems — with
-              upcoming case studies including Vouch AI and end-to-end data pipelines.
+              Multi-agent AI workflows, retrieval systems, computer vision, and sequence
+              modeling — with an upcoming end-to-end data pipeline case study.
             </p>
           </div>
           <a
@@ -76,7 +94,7 @@ export default function Projects() {
           </a>
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 gap-6">
           {projects.map((project, idx) => (
             <motion.article
               key={project.title}
@@ -102,15 +120,15 @@ export default function Projects() {
                 />
               </div>
 
-              <div className="p-5 flex-1 flex flex-col justify-between">
+              <div className="p-6 flex-1 flex flex-col justify-between">
                 <div>
                   <p className="font-mono text-[11px] text-ink-subtle mb-2">
                     PROJECT {project.index}
                   </p>
-                  <h3 className="font-serif text-lg font-medium text-ink leading-snug mb-2.5">
+                  <h3 className="font-serif text-xl font-medium text-ink leading-snug mb-2.5">
                     {project.title}
                   </h3>
-                  <p className="text-sm text-ink-muted leading-relaxed mb-4">
+                  <p className="text-sm text-ink-muted leading-relaxed mb-5">
                     {project.description}
                   </p>
                 </div>
