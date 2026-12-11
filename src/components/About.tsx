@@ -61,6 +61,23 @@ export default function About() {
               transition={{ duration: 0.65, delay: 0.2, ease: EASE }}
               className="h-px w-20 bg-ink mt-6 origin-left"
             />
+
+            {/* Sumi-e Stylized Portrait */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.6, delay: 0.2, ease: EASE }}
+              className="mt-8 max-w-[290px] sm:max-w-[320px]"
+            >
+              <Image
+                src="/lochana-sumie.jpg"
+                alt="Lochana Bandara — sumi-e ink portrait"
+                width={1024}
+                height={1024}
+                className="w-full h-auto mix-blend-multiply select-none"
+              />
+            </motion.div>
           </motion.div>
 
           {/* Right Column */}
