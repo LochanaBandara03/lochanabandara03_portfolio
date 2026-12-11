@@ -1,114 +1,237 @@
 'use client'
 
+import { useState, useMemo } from 'react'
 import { motion } from 'framer-motion'
-import { 
-  SiPython, SiCplusplus,
-  SiNumpy, SiPandas, SiScikitlearn,
-  SiTensorflow, SiDocker
-} from 'react-icons/si'
-import { 
-  SiStreamlit,
-  SiFastapi,
-  SiMlflow
-} from 'react-icons/si'
-import { FaChartLine } from 'react-icons/fa'
 
-const skills = [
-  { name: 'Python', icon: SiPython, color: '#3776AB', level: 90 },
-  { name: 'C++', icon: SiCplusplus, color: '#00599C', level: 70 },
-  { name: 'Matlab', icon: FaChartLine, color: '#0076A8', level: 80 },
-  { name: 'NumPy', icon: SiNumpy, color: '#013243', level: 80 },
-  { name: 'Pandas', icon: SiPandas, color: '#150458', level: 80 },
-  { name: 'Matplotlib', icon: FaChartLine, color: '#11557C', level: 80 },
-  { name: 'Scikit-learn', icon: SiScikitlearn, color: '#F7931E', level: 80 },
-  { name: 'TensorFlow', icon: SiTensorflow, color: '#FF6F00', level: 70 },
-  { name: 'LangChain', icon: SiPython, color: '#1C3C3A', level: 70 },
-  { name: 'Hugging Face', icon: SiPython, color: '#FFD21E', level: 70 },
-  { name: 'Streamlit', icon: SiStreamlit, color: '#FF2B2B', level: 70 },
-  { name: 'FastAPI', icon: SiFastapi, color: '#009688', level: 60 },
-  { name: 'Docker', icon: SiDocker, color: '#2496ED', level: 50 },
-  { name: 'MLflow', icon: SiMlflow, color: '#0194E2', level: 50 },
+const EASE = [0.22, 1, 0.36, 1] as const
+
+type RoleLens = 'ALL' | 'FDE' | 'DATA' | 'AI'
+
+const roleFilters: { id: RoleLens; label: string }[] = [
+  { id: 'ALL', label: 'All Capabilities' },
+  { id: 'FDE', label: 'Forward Deployed' },
+  { id: 'DATA', label: 'Data Engineer' },
+  { id: 'AI', label: 'AI Engineer' },
+]
+
+const skillDomains = [
+  {
+    code: '01 · DATA',
+    primaryFor: ['DATA', 'FDE'] as RoleLens[],
+    title: 'Data Engineering & Warehousing',
+    summary:
+      'Designing batch and streaming pipelines, dimensional models, and analytical storage.',
+    items: [
+      'Python',
+      'SQL',
+      'PySpark',
+      'dbt',
+      'Apache Airflow',
+      'Dagster',
+      'Apache Kafka',
+      'DuckDB',
+      'PostgreSQL',
+      'MongoDB',
+      'ETL / ELT',
+      'Data Modeling',
+    ],
+  },
+  {
+    code: '02 · AI / ML',
+    primaryFor: ['AI', 'FDE'] as RoleLens[],
+    title: 'AI & Machine Learning Engineering',
+    summary:
+      'Building retrieval-augmented generation, agentic workflows, and reproducible ML pipelines.',
+    items: [
+      'PyTorch',
+      'TensorFlow',
+      'Scikit-learn',
+      'LangChain',
+      'LangGraph',
+      'RAG & Hybrid Search',
+      'ChromaDB / pgvector',
+      'Hugging Face',
+      'Ollama / vLLM',
+      'MLflow',
+      'Eval & Guardrails',
+    ],
+  },
+  {
+    code: '03 · DEPLOY',
+    primaryFor: ['FDE', 'DATA', 'AI'] as RoleLens[],
+    title: 'Forward Deployed & Production Systems',
+    summary:
+      'Shipping resilient backend services, rapid prototypes, and containerized deployments.',
+    items: [
+      'FastAPI',
+      'Docker',
+      'Kubernetes Basics',
+      'GitHub Actions CI/CD',
+      'Linux',
+      'REST & GraphQL',
+      'Next.js',
+      'TypeScript',
+      'Streamlit',
+      'Observability',
+    ],
+  },
+  {
+    code: '04 · CORE',
+    primaryFor: ['DATA', 'AI'] as RoleLens[],
+    title: 'Computer Engineering Foundations',
+    summary:
+      'Strong algorithmic, systems, and applied computer vision / NLP fundamentals.',
+    items: [
+      'C++',
+      'MATLAB',
+      'Data Structures & Algorithms',
+      'OpenCV / YOLO',
+      'NLP',
+      'System Design',
+      'Git',
+    ],
+  },
 ]
 
 export default function Skills() {
+  const [activeLens, setActiveLens] = useState<RoleLens>('ALL')
+
+  // Keep all 4 stacks 100% readable; reorder primary stacks to the top for the selected role
+  const orderedDomains = useMemo(() => {
+    if (activeLens === 'ALL') return skillDomains
+    return [...skillDomains].sort((a, b) => {
+      const aPrimary = a.primaryFor.includes(activeLens) ? 0 : 1
+      const bPrimary = b.primaryFor.includes(activeLens) ? 0 : 1
+      return aPrimary - bPrimary
+    })
+  }, [activeLens])
+
   return (
-    <section id="skills" className="py-24 relative">
-      {/* Background Effects */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-3xl" />
-      
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-10 sm:mb-16 px-2"
+    <section id="skills" className="relative py-24">
+      <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8">
+        {/* Vertical editorial marginalia */}
+        <span
+          aria-hidden="true"
+          className="hidden xl:block vertical-marginalia font-mono text-[11px] tracking-[0.22em] text-ink-subtle opacity-55 absolute -left-10 top-0 select-none"
         >
-          <span className="text-primary text-xs sm:text-sm font-medium tracking-wider uppercase">My Skills</span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mt-2">
-            Technologies I <span className="gradient-text">Work With</span>
-          </h2>
-          <p className="text-gray-400 mt-3 sm:mt-4 max-w-2xl mx-auto text-sm sm:text-base">
-            I&apos;m constantly learning and expanding my skill set. Here are the technologies 
-            and tools I use to bring ideas to life.
-          </p>
-        </motion.div>
+          02 · CAPABILITIES
+        </span>
 
-        {/* Skills Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3 sm:gap-4 md:gap-6">
-          {skills.map((skill, index) => (
-            <motion.div
-              key={skill.name}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.05 }}
-              whileHover={{ y: -10, scale: 1.05 }}
-              className="group"
-            >
-              <div className="glass rounded-xl sm:rounded-2xl p-3 sm:p-4 md:p-6 text-center h-full hover:bg-white/10 transition-all duration-300 glow-hover">
-                <div 
-                  className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 mx-auto mb-2 sm:mb-3 md:mb-4 flex items-center justify-center rounded-lg sm:rounded-xl transition-all duration-300"
-                  style={{ backgroundColor: `${skill.color}15` }}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5, ease: EASE }}
+          className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12"
+        >
+          <div>
+            <p className="font-mono text-xs text-ink-subtle mb-3">02 / Capabilities</p>
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.6rem] tracking-tight text-ink">
+              Technical Stack &amp; Focus Areas
+            </h2>
+            <p className="text-base text-ink-muted mt-3 max-w-xl">
+              Aligned around Forward Deployed, Data, and AI Engineering — from raw
+              ingestion and lakehouse modeling to LLM serving and production APIs.
+            </p>
+          </div>
+
+          {/* Interactive Role Lens */}
+          <div
+            role="tablist"
+            aria-label="Prioritize capabilities by target role"
+            className="inline-flex flex-wrap gap-1 p-1 rounded-sm bg-paper-recessed/70 border border-paper-border self-start"
+          >
+            {roleFilters.map((filter) => {
+              const isActive = activeLens === filter.id
+              return (
+                <button
+                  key={filter.id}
+                  role="tab"
+                  aria-selected={isActive}
+                  type="button"
+                  onClick={() => setActiveLens(filter.id)}
+                  className={`relative px-3.5 py-1.5 rounded-sm font-mono text-xs transition-colors ${
+                    isActive ? 'text-paper' : 'text-ink-muted hover:text-ink'
+                  }`}
                 >
-                  <skill.icon 
-                    className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8 group-hover:scale-110 transition-transform duration-300"
-                    style={{ color: skill.color }}
-                  />
-                </div>
-                <h3 className="font-medium text-xs sm:text-sm mb-1 sm:mb-2">{skill.name}</h3>
-                
-                {/* Skill Level Bar */}
-                <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-                  <motion.div
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${skill.level}%` }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 1, delay: index * 0.05 }}
-                    className="h-full rounded-full"
-                    style={{ backgroundColor: skill.color }}
-                  />
-                </div>
-                <span className="text-xs text-gray-500 mt-1 block">{skill.level}%</span>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Additional Skills Text */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
-          className="mt-10 sm:mt-16 text-center px-2"
-        >
-          <p className="text-gray-400 text-sm sm:text-base">
-            Also experienced with: 
-            <span className="text-gray-300"> Problem Solving, Data Analysis, Deep Learning, Computer Vision, NLP, GitHub, VS Code</span>
-          </p>
+                  {isActive && (
+                    <motion.span
+                      layoutId="activeRolePlate"
+                      transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                      className="absolute inset-0 rounded-sm bg-ink"
+                    />
+                  )}
+                  <span className="relative z-10">{filter.label}</span>
+                </button>
+              )
+            })}
+          </div>
         </motion.div>
+
+        <div className="grid md:grid-cols-2 gap-6">
+          {orderedDomains.map((domain, idx) => {
+            const isPrimary = activeLens !== 'ALL' && domain.primaryFor.includes(activeLens)
+            return (
+              <motion.div
+                key={domain.code}
+                layout
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  layout: { type: 'spring', stiffness: 280, damping: 28 },
+                  duration: 0.45,
+                  delay: idx * 0.06,
+                  ease: EASE,
+                }}
+                whileHover={{ y: -3 }}
+                className={`group relative gallery-plate gallery-plate-hover rounded-sm p-6 sm:p-7 flex flex-col justify-between overflow-hidden ${
+                  isPrimary ? 'border-accent/60' : ''
+                }`}
+              >
+                {/* Ink-sweep top hairline */}
+                <span
+                  aria-hidden="true"
+                  className={`absolute top-0 left-0 h-[2px] transition-all duration-300 ease-out ${
+                    isPrimary ? 'w-full bg-accent' : 'w-0 bg-ink group-hover:w-full'
+                  }`}
+                />
+
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="font-mono text-xs text-accent font-medium">
+                      {domain.code}
+                    </span>
+                    {isPrimary && (
+                      <span className="font-mono text-[11px] text-accent bg-accent-soft px-2 py-0.5 rounded-sm">
+                        Core for {roleFilters.find((r) => r.id === activeLens)?.label}
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="font-serif text-xl font-medium text-ink mb-2">
+                    {domain.title}
+                  </h3>
+                  <p className="text-sm text-ink-muted leading-relaxed mb-5">
+                    {domain.summary}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap gap-2">
+                  {domain.items.map((tech) => (
+                    <motion.span
+                      key={tech}
+                      whileHover={{ y: -1 }}
+                      transition={{ duration: 0.15 }}
+                      className="font-mono text-xs px-2.5 py-1 rounded-sm bg-paper border border-paper-border text-ink hover:border-ink transition-colors"
+                    >
+                      {tech}
+                    </motion.span>
+                  ))}
+                </div>
+              </motion.div>
+            )
+          })}
+        </div>
       </div>
     </section>
   )

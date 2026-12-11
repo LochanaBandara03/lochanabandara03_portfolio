@@ -1,18 +1,18 @@
 'use client'
 
 import { useState } from 'react'
-import { motion } from 'framer-motion'
-import { FiMail, FiMapPin, FiSend, FiGithub, FiLinkedin } from 'react-icons/fi'
+import { motion, AnimatePresence } from 'framer-motion'
+import { FiCheck, FiCopy, FiGithub, FiLinkedin, FiMail, FiMapPin, FiSend } from 'react-icons/fi'
 import { SiMedium } from 'react-icons/si'
 
-const contactInfo = [
-  { icon: FiMail, title: 'Email', value: 'lochanadisala2003@gmail.com', href: 'mailto:lochanadisala2003@gmail.com' },
-  { icon: FiMapPin, title: 'Location', value: 'Sri Lanka', href: '#' },
-]
+const EASE = [0.22, 1, 0.36, 1] as const
+const EMAIL = 'lochanadisala2003@gmail.com'
+const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY
 
 const socialLinks = [
   { icon: FiGithub, href: 'https://github.com/LochanaBandara03', label: 'GitHub' },
   { icon: FiLinkedin, href: 'https://www.linkedin.com/in/lochana-bandara-51a723232/', label: 'LinkedIn' },
+  { icon: SiMedium, href: 'https://medium.com/@lochanabandara2003', label: 'Medium' },
 ]
 
 export default function Contact() {
@@ -22,124 +22,180 @@ export default function Contact() {
     subject: '',
     message: '',
   })
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [submitted, setSubmitted] = useState(false)
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
+  const [copied, setCopied] = useState(false)
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSubmitting(true)
-    
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1000))
-    
-    setIsSubmitting(false)
-    setSubmitted(true)
-    setFormData({ name: '', email: '', subject: '', message: '' })
-    
-    // Reset submitted state after 3 seconds
-    setTimeout(() => setSubmitted(false), 3000)
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      window.location.href = `mailto:${EMAIL}`
+    }
   }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData(prev => ({
-      ...prev,
-      [e.target.name]: e.target.value,
-    }))
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }))
+  }
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setStatus('submitting')
+
+    try {
+      if (WEB3FORMS_KEY) {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_KEY,
+            ...formData,
+          }),
+        })
+        if (!res.ok) throw new Error('Web3Forms submission failed')
+      } else {
+        // Direct email delivery to lochanadisala2003@gmail.com via FormSubmit
+        const res = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            name: formData.name,
+            email: formData.email,
+            _subject: formData.subject,
+            message: formData.message,
+            _template: 'table',
+          }),
+        })
+        const data = await res.json().catch(() => null)
+        if (!res.ok || data?.success === 'false') {
+          throw new Error('FormSubmit submission failed')
+        }
+      }
+
+      setStatus('success')
+      setFormData({ name: '', email: '', subject: '', message: '' })
+    } catch {
+      setStatus('error')
+    }
   }
 
   return (
-    <section id="contact" className="py-24 relative">
-      {/* Background Effects */}
-      <div className="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-primary/5 to-transparent" />
-      
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-10 sm:mb-16 px-2"
+    <section id="contact" className="relative pt-24 pb-28 sm:pb-36">
+      <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8">
+        {/* Vertical editorial marginalia */}
+        <span
+          aria-hidden="true"
+          className="hidden xl:block vertical-marginalia font-mono text-[11px] tracking-[0.22em] text-ink-subtle opacity-55 absolute -left-10 top-0 select-none"
         >
-          <span className="text-primary text-xs sm:text-sm font-medium tracking-wider uppercase">Contact</span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mt-2">
-            Get In <span className="gradient-text">Touch</span>
-          </h2>
-          <p className="text-gray-400 mt-3 sm:mt-4 max-w-2xl mx-auto text-sm sm:text-base">
-            Have a project in mind or want to collaborate? Feel free to reach out. 
-            I&apos;m always open to discussing new opportunities.
-          </p>
-        </motion.div>
+          04 · CONTACT
+        </span>
 
-        <div className="grid lg:grid-cols-2 gap-16">
-          {/* Contact Info */}
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Left Column: Direct Details */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, ease: EASE }}
+            className="lg:col-span-5 space-y-6"
           >
-            <h3 className="text-2xl font-bold mb-8">Let&apos;s work together</h3>
-            
-            <div className="space-y-6 mb-12">
-              {contactInfo.map((item, index) => (
-                <motion.a
-                  key={item.title}
-                  href={item.href}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="flex items-center gap-4 p-4 glass rounded-xl hover:bg-white/10 transition-all duration-300 group"
+            <div>
+              <p className="font-mono text-xs text-ink-subtle mb-3">04 / Contact</p>
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.6rem] tracking-tight text-ink">
+                Let&apos;s build something meaningful.
+              </h2>
+              <p className="text-base text-ink-muted mt-3 leading-relaxed">
+                Open to Forward Deployed Engineer, Data Engineer, and AI Engineer
+                opportunities, collaborations, and technical conversations.
+              </p>
+            </div>
+
+            <div className="space-y-3">
+              <div className="gallery-plate gallery-plate-hover rounded-sm p-4 flex items-center justify-between gap-3">
+                <a
+                  href={`mailto:${EMAIL}`}
+                  className="flex items-center gap-3 min-w-0 group"
                 >
-                  <div className="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                    <item.icon className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <p className="text-sm text-gray-500">{item.title}</p>
-                    <p className="font-medium group-hover:text-primary transition-colors">{item.value}</p>
-                  </div>
+                  <FiMail className="w-4 h-4 text-ink-muted group-hover:text-accent shrink-0" />
+                  <span className="font-mono text-xs sm:text-sm text-ink truncate group-hover:text-accent transition-colors">
+                    {EMAIL}
+                  </span>
+                </a>
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: 0.95 }}
+                  onClick={handleCopyEmail}
+                  aria-label="Copy email address"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm border border-paper-border bg-paper text-xs font-mono text-ink-muted hover:text-ink transition-colors shrink-0"
+                >
+                  <AnimatePresence mode="wait" initial={false}>
+                    {copied ? (
+                      <motion.span
+                        key="copied"
+                        initial={{ opacity: 0, y: 2 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -2 }}
+                        className="inline-flex items-center gap-1 text-accent"
+                      >
+                        <FiCheck className="w-3.5 h-3.5" />
+                        Copied
+                      </motion.span>
+                    ) : (
+                      <motion.span
+                        key="copy"
+                        initial={{ opacity: 0, y: 2 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -2 }}
+                        className="inline-flex items-center gap-1"
+                      >
+                        <FiCopy className="w-3.5 h-3.5" />
+                        Copy
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
+                </motion.button>
+              </div>
+
+              <div className="gallery-plate rounded-sm p-4 flex items-center gap-3">
+                <FiMapPin className="w-4 h-4 text-ink-muted shrink-0" />
+                <span className="font-mono text-xs sm:text-sm text-ink">
+                  Sri Lanka
+                </span>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3 pt-2">
+              {socialLinks.map((social) => (
+                <motion.a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.96 }}
+                  className="p-2.5 rounded-sm border border-paper-border bg-paper-elevated text-ink-muted hover:text-accent hover:border-ink transition-colors"
+                >
+                  <social.icon className="w-4 h-4" />
                 </motion.a>
               ))}
             </div>
-
-            {/* Social Links */}
-            <div>
-              <h4 className="text-lg font-medium mb-4">Follow Me</h4>
-              <div className="flex gap-4">
-                {socialLinks.map((social, index) => (
-                  <motion.a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                    whileHover={{ scale: 1.1, y: -5 }}
-                    className="p-4 glass rounded-xl text-gray-400 hover:text-primary hover:bg-white/10 transition-all duration-300"
-                    aria-label={social.label}
-                  >
-                    <social.icon size={24} />
-                  </motion.a>
-                ))}
-              </div>
-            </div>
           </motion.div>
 
-          {/* Contact Form */}
+          {/* Right Column: Contact Form */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.1, ease: EASE }}
+            className="lg:col-span-7"
           >
-            <form onSubmit={handleSubmit} className="glass rounded-2xl p-8">
-              <div className="grid sm:grid-cols-2 gap-6 mb-6">
+            <form onSubmit={handleSubmit} className="gallery-plate rounded-sm p-6 sm:p-8 space-y-5">
+              <div className="grid sm:grid-cols-2 gap-5">
                 <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-gray-400 mb-2">
-                    Your Name
+                  <label htmlFor="name" className="block font-mono text-xs text-ink-muted mb-2">
+                    Name
                   </label>
                   <input
                     type="text"
@@ -148,13 +204,13 @@ export default function Contact() {
                     value={formData.name}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-primary transition-colors duration-300"
-                    placeholder="John Doe"
+                    placeholder="Your name"
+                    className="w-full px-3.5 py-2.5 text-sm bg-paper border border-paper-border rounded-sm text-ink placeholder:text-ink-subtle focus:outline-none focus:border-ink transition-colors"
                   />
                 </div>
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-gray-400 mb-2">
-                    Your Email
+                  <label htmlFor="email" className="block font-mono text-xs text-ink-muted mb-2">
+                    Email
                   </label>
                   <input
                     type="email"
@@ -163,14 +219,14 @@ export default function Contact() {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-primary transition-colors duration-300"
-                    placeholder="john@example.com"
+                    placeholder="you@company.com"
+                    className="w-full px-3.5 py-2.5 text-sm bg-paper border border-paper-border rounded-sm text-ink placeholder:text-ink-subtle focus:outline-none focus:border-ink transition-colors"
                   />
                 </div>
               </div>
-              
-              <div className="mb-6">
-                <label htmlFor="subject" className="block text-sm font-medium text-gray-400 mb-2">
+
+              <div>
+                <label htmlFor="subject" className="block font-mono text-xs text-ink-muted mb-2">
                   Subject
                 </label>
                 <input
@@ -180,13 +236,13 @@ export default function Contact() {
                   value={formData.subject}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-primary transition-colors duration-300"
-                  placeholder="Project Inquiry"
+                  placeholder="Role or inquiry"
+                  className="w-full px-3.5 py-2.5 text-sm bg-paper border border-paper-border rounded-sm text-ink placeholder:text-ink-subtle focus:outline-none focus:border-ink transition-colors"
                 />
               </div>
-              
-              <div className="mb-6">
-                <label htmlFor="message" className="block text-sm font-medium text-gray-400 mb-2">
+
+              <div>
+                <label htmlFor="message" className="block font-mono text-xs text-ink-muted mb-2">
                   Message
                 </label>
                 <textarea
@@ -195,30 +251,33 @@ export default function Contact() {
                   value={formData.message}
                   onChange={handleChange}
                   required
-                  rows={5}
-                  className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-primary transition-colors duration-300 resize-none"
-                  placeholder="Tell me about your project..."
+                  rows={4}
+                  placeholder="Share a brief note..."
+                  className="w-full px-3.5 py-2.5 text-sm bg-paper border border-paper-border rounded-sm text-ink placeholder:text-ink-subtle focus:outline-none focus:border-ink transition-colors resize-none"
                 />
               </div>
 
               <motion.button
                 type="submit"
-                disabled={isSubmitting}
-                whileHover={{ scale: 1.02 }}
+                disabled={status === 'submitting'}
+                whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.98 }}
-                className="w-full py-4 bg-gradient-to-r from-primary to-secondary rounded-xl text-white font-medium flex items-center justify-center gap-2 hover:shadow-lg hover:shadow-primary/25 transition-all duration-300 disabled:opacity-50"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-medium bg-ink text-paper rounded-sm hover:bg-accent transition-colors disabled:opacity-50"
               >
-                {isSubmitting ? (
-                  'Sending...'
-                ) : submitted ? (
-                  'Message Sent! ✓'
-                ) : (
-                  <>
-                    <FiSend size={20} />
-                    Send Message
-                  </>
-                )}
+                <FiSend className="w-4 h-4" />
+                {status === 'submitting' ? 'Sending...' : 'Send message'}
               </motion.button>
+
+              {status === 'success' && (
+                <p className="font-mono text-xs text-accent">
+                  Message sent directly to {EMAIL}. Thank you!
+                </p>
+              )}
+              {status === 'error' && (
+                <p className="font-mono text-xs text-red-700">
+                  Could not send via form. Please email {EMAIL} directly.
+                </p>
+              )}
             </form>
           </motion.div>
         </div>

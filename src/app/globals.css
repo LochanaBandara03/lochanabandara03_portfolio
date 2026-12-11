@@ -3,21 +3,13 @@
 @tailwind utilities;
 
 :root {
-  --bg-primary: #0a0a0f;
-  --bg-secondary: #111118;
-  --text-primary: #ffffff;
-  --text-secondary: #9ca3af;
-  --glass-bg: rgba(255, 255, 255, 0.05);
-  --glass-border: rgba(255, 255, 255, 0.1);
-}
-
-html.light {
-  --bg-primary: #ffffff;
-  --bg-secondary: #f8fafc;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --glass-bg: rgba(255, 255, 255, 0.7);
-  --glass-border: rgba(0, 0, 0, 0.1);
+  --bg-paper: #F2EFE9;
+  --bg-elevated: #FAF8F4;
+  --bg-recessed: #E8E4DA;
+  --border-hairline: #DCD7CC;
+  --text-ink: #141413;
+  --text-muted: #57534E;
+  --accent: #1E3A8A;
 }
 
 @layer base {
@@ -27,159 +19,55 @@ html.light {
   }
 
   body {
-    background-color: var(--bg-primary);
-    color: var(--text-primary);
-    transition: background-color 0.3s ease, color 0.3s ease;
+    background-color: var(--bg-paper);
+    color: var(--text-ink);
     overflow-x: hidden;
-    position: relative;
-    width: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #141413;
+    color: #F2EFE9;
   }
 }
 
 @layer components {
-  .gradient-text {
-    background: linear-gradient(to right, #fbbf24, #f97316, #fb923c);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    background-size: 200% auto;
-    animation: gradient 3s linear infinite;
+  .washi-grain {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
   }
 
-  .glass {
-    background: var(--glass-bg);
-    backdrop-filter: blur(12px);
-    border: 1px solid var(--glass-border);
+  .gallery-plate {
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-hairline);
+    transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
   }
 
-  .glow {
-    box-shadow: 0 0 40px -10px rgba(14, 165, 233, 0.5);
+  .gallery-plate-hover:hover {
+    border-color: #141413;
+    box-shadow: 0 10px 30px -16px rgba(20, 20, 19, 0.14);
   }
 
-  .glow-hover:hover {
-    box-shadow: 0 0 50px -10px rgba(14, 165, 233, 0.6);
+  .vertical-marginalia {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
   }
 }
 
-/* Light mode backgrounds */
-html.light .bg-darker {
-  background-color: #ffffff;
-}
-
-html.light .bg-white\/5 {
-  background-color: rgba(0, 0, 0, 0.03);
-}
-
-html.light .bg-white\/10 {
-  background-color: rgba(0, 0, 0, 0.05);
-}
-
-html.light .hover\:bg-white\/10:hover {
-  background-color: rgba(0, 0, 0, 0.08);
-}
-
-html.light .bg-primary\/5 {
-  background-color: rgba(99, 102, 241, 0.05);
-}
-
-html.light .bg-primary\/20 {
-  background-color: rgba(99, 102, 241, 0.1);
-}
-
-html.light .bg-primary\/30 {
-  background-color: rgba(99, 102, 241, 0.15);
-}
-
-html.light .bg-secondary\/20 {
-  background-color: rgba(139, 92, 246, 0.1);
-}
-
-html.light .bg-secondary\/30 {
-  background-color: rgba(139, 92, 246, 0.15);
-}
-
-/* Light mode text colors */
-html.light .text-white {
-  color: #0f172a;
-}
-
-html.light .text-gray-300 {
-  color: #334155;
-}
-
-html.light .text-gray-400 {
-  color: #475569;
-}
-
-html.light .text-gray-500 {
-  color: #64748b;
-}
-
-/* Light mode borders */
-html.light .border-white\/10 {
-  border-color: rgba(0, 0, 0, 0.1);
-}
-
-/* Light mode glass effect */
-html.light .glass {
-  background: rgba(255, 255, 255, 0.8);
-  border-color: rgba(0, 0, 0, 0.1);
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-}
-
-/* Light mode gradient backgrounds */
-html.light .from-primary\/20 {
-  --tw-gradient-from: rgba(99, 102, 241, 0.1);
-}
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-}
-
-/* Custom scrollbar */
+/* Subtle sumi scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-primary);
+  background: var(--bg-paper);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #fbbf24, #f97316);
-  border-radius: 4px;
+  background: #C9C3B6;
+  border-radius: 2px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(to bottom, #f59e0b, #ea580c);
-}
-
-/* Animation keyframes */
-@keyframes gradient {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-20px);
-  }
-}
-
-@keyframes pulse-glow {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.5;
-  }
+  background: #9E988B;
 }

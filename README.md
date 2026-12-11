@@ -1,97 +1,90 @@
-# Lochana Bandara Portfolio
+# Lochana Bandara — Portfolio
 
-A modern, responsive portfolio website built with Next.js, TypeScript, Tailwind CSS, and Framer Motion.
+A minimalist, Swiss paper-inspired personal portfolio for **Lochana Bandara**, a final-year Computer Engineering undergraduate at the University of Sri Jayewardenepura focused on **Forward Deployed Engineering**, **Data Engineering**, and **AI Engineering**.
 
-🌐 **Live Site:** [itslochana.me](https://itslochana.me)
+**Live Site:** [itslochana.me](https://itslochana.me)
 
-## ✨ Features
+## Features
 
-- ⚡ Built with Next.js 14 and TypeScript
-- 🎨 Styled with Tailwind CSS
-- 🎭 Smooth animations with Framer Motion
-- 📱 Fully responsive design
-- 🌙 Dark theme with gradient accents
-- 🚀 Static export for GitHub Pages deployment
+- **Swiss Editorial Design:** Warm paper canvas (`#F2EFE9`), tonal card elevation (`#FAF8F4`), deep charcoal ink (`#141413`), and hairline dividers (`#DCD7CC`).
+- **Editorial Typography:** Paired `Newsreader` (display serif), `Plus Jakarta Sans` (body), and `JetBrains Mono` (technical metadata & tags) via `next/font/google`.
+- **SEO-First Static Architecture:** Full Next.js `Metadata`, OpenGraph & Twitter cards, `Person` + `WebSite` JSON-LD structured data, `sitemap.xml`, and `robots.txt`.
+- **Domain-Aligned Capabilities:** Skills organized by Data Engineering, AI & ML Engineering, Forward Deployed & Production Systems, and Computer Engineering Foundations.
+- **Static Export:** Built for zero-cost deployment on GitHub Pages with custom domain support (`CNAME`).
 
-## 🛠️ Tech Stack
+## Tech Stack
 
-- **Framework:** Next.js 14
+- **Framework:** Next.js 14 (`output: 'export'`)
 - **Language:** TypeScript
 - **Styling:** Tailwind CSS
 - **Animations:** Framer Motion
 - **Icons:** React Icons
-- **Deployment:** GitHub Pages
+- **Deployment:** GitHub Pages via GitHub Actions
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
-- Node.js 18+ 
-- npm or yarn
+- Node.js 18+
+- npm
 
-### Installation
+### Installation & Local Development
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/LochanaBandara03/LochanaBandara03_portfolio.git
-   ```
+```bash
+git clone https://github.com/LochanaBandara03/LochanaBandara03_portfolio.git
+cd LochanaBandara03_portfolio
+npm install
+npm run dev
+```
 
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-3. Run the development server:
-   ```bash
-   npm run dev
-   ```
-
-4. Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-### Build for Production
+### Production Build (Static Export)
 
 ```bash
 npm run build
 ```
 
-The static files will be generated in the `out` directory.
+Static output is generated in the `out/` directory.
 
-## 📁 Project Structure
+### Optional: Direct Contact Form via Web3Forms
 
-```
+By default, the contact form falls back to opening a pre-filled `mailto:` draft. To submit directly from the page without a backend:
+
+1. Create a free access key at [web3forms.com](https://web3forms.com).
+2. Add `NEXT_PUBLIC_WEB3FORMS_KEY=your_key_here` to `.env.local` (and as a GitHub Actions repository variable/secret if deploying via CI).
+
+## Project Structure
+
+```text
 ├── src/
 │   ├── app/
-│   │   ├── layout.tsx      # Root layout
-│   │   ├── page.tsx        # Home page
-│   │   └── globals.css     # Global styles
+│   │   ├── globals.css     # Warm paper CSS tokens & hairline utilities
+│   │   ├── layout.tsx      # Fonts, SEO Metadata, JSON-LD schema
+│   │   ├── page.tsx        # Main landing page composition
+│   │   ├── robots.ts       # Static robots.txt generation
+│   │   └── sitemap.ts      # Static sitemap.xml generation
 │   └── components/
-│       ├── Navbar.tsx      # Navigation bar
-│       ├── Hero.tsx        # Hero section
-│       ├── About.tsx       # About section
-│       ├── Skills.tsx      # Skills section
-│       ├── Projects.tsx    # Projects section
-│       ├── Contact.tsx     # Contact form
-│       └── Footer.tsx      # Footer
-├── public/                 # Static assets
-├── next.config.js          # Next.js configuration
-├── tailwind.config.ts      # Tailwind configuration
+│       ├── Navbar.tsx      # Sticky minimal navigation
+│       ├── Hero.tsx        # Typographic hero + system architecture flow
+│       ├── About.tsx       # Bio & USJ Computer Engineering education
+│       ├── Skills.tsx      # 4 capability pillars (Data, AI/ML, Deploy, Core)
+│       ├── Blog.tsx        # Medium articles grid
+│       ├── Contact.tsx     # Copy-email + Web3Forms / mailto contact form
+│       └── Footer.tsx      # Minimal footer & back-to-top
+├── public/                 # Static icons & assets
+├── .github/workflows/      # GitHub Pages static deployment workflow
+├── CLAUDE.md               # Design system, style guide & v2 roadmap
+├── next.config.js          # Static export configuration
+├── tailwind.config.ts      # Paper/Ink/Accent theme tokens
 └── package.json
 ```
 
-## 📝 Customization
-
-1. Update personal information in the components
-2. Add your projects to `src/components/Projects.tsx`
-3. Update social links in `Hero.tsx`, `Contact.tsx`, and `Footer.tsx`
-4. Add your resume as `public/resume.pdf`
-
-## 📄 License
-
-MIT License - feel free to use this template for your own portfolio!
-
-## 👤 Author
+## Author
 
 **Lochana Bandara**
 
 - Website: [itslochana.me](https://itslochana.me)
 - GitHub: [@LochanaBandara03](https://github.com/LochanaBandara03)
+- LinkedIn: [Lochana Bandara](https://www.linkedin.com/in/lochana-bandara-51a723232/)
+- Medium: [@lochanabandara2003](https://medium.com/@lochanabandara2003)

@@ -1,126 +1,124 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion'
 import { FiMenu, FiX } from 'react-icons/fi'
 
 const navItems = [
-  { name: 'Home', href: '#home' },
   { name: 'About', href: '#about' },
   { name: 'Skills', href: '#skills' },
-  { name: 'Projects', href: '#projects' },
-  { name: 'Blog', href: '#blog' },
+  { name: 'Writing', href: '#blog' },
   { name: 'Contact', href: '#contact' },
 ]
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const { scrollYProgress } = useScroll()
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    restDelta: 0.001,
+  })
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50)
-    }
-    window.addEventListener('scroll', handleScroll)
+    const handleScroll = () => setIsScrolled(window.scrollY > 24)
+    window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
   return (
-    <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? 'glass py-4' : 'py-6'
+    <header
+      className={`sticky top-0 z-50 transition-colors duration-200 ${
+        isScrolled
+          ? 'bg-paper/90 backdrop-blur-md border-b border-paper-border'
+          : 'bg-paper border-b border-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
+      {/* Top Scroll Progress Hairline */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX }}
+        className="h-[2px] bg-ink origin-left fixed top-0 left-0 right-0 z-50"
+      />
+
+      <nav
+        aria-label="Primary"
+        className="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between"
+      >
+        <a
+          href="#home"
+          className="font-serif text-xl sm:text-2xl tracking-tight text-ink hover:text-accent transition-colors"
+        >
+          Lochana Bandara
+        </a>
+
+        {/* Desktop Links */}
+        <div className="hidden md:flex items-center gap-8">
+          {navItems.map((item) => (
+            <a
+              key={item.name}
+              href={item.href}
+              className="relative text-sm text-ink-muted hover:text-ink transition-colors group py-1"
+            >
+              {item.name}
+              <span className="absolute bottom-0 left-0 w-0 h-px bg-ink group-hover:w-full transition-all duration-200" />
+            </a>
+          ))}
           <motion.a
-            href="#home"
-            className="text-2xl font-bold gradient-text"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+            href="#contact"
+            whileHover={{ y: -1 }}
+            whileTap={{ scale: 0.97 }}
+            className="px-4 py-2 text-sm font-medium bg-ink text-paper rounded-full hover:bg-accent transition-colors"
           >
-            Lochana
+            Get in touch
           </motion.a>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            {navItems.map((item, index) => (
-              <motion.a
-                key={item.name}
-                href={item.href}
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-                className="text-gray-300 hover:text-primary transition-colors duration-200 relative group"
-              >
-                {item.name}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-secondary group-hover:w-full transition-all duration-300" />
-              </motion.a>
-            ))}
-            <motion.a
-              href="#contact"
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="px-6 py-2 bg-gradient-to-r from-primary to-secondary rounded-full text-white font-medium hover:shadow-lg hover:shadow-primary/25 transition-all duration-300"
-            >
-              Hire Me
-            </motion.a>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center gap-3 relative z-50">
-            <button
-              className="p-3 rounded-full border border-white/20 touch-manipulation"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              aria-label="Toggle menu"
-              style={{ 
-                WebkitTapHighlightColor: 'transparent',
-                backgroundColor: 'rgba(255, 255, 255, 0.1)',
-              }}
-            >
-              {isMobileMenuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
-            </button>
-          </div>
         </div>
 
-        {/* Mobile Navigation */}
-        <AnimatePresence>
-          {isMobileMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              className="md:hidden mt-4"
-            >
-              <div className="glass rounded-2xl p-6 space-y-4">
-                {navItems.map((item) => (
-                  <a
-                    key={item.name}
-                    href={item.href}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="block text-gray-300 hover:text-primary transition-colors duration-200 py-2"
-                  >
-                    {item.name}
-                  </a>
-                ))}
+        {/* Mobile Toggle */}
+        <button
+          type="button"
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          aria-label="Toggle navigation menu"
+          aria-expanded={isMobileMenuOpen}
+          className="md:hidden p-2 rounded-lg border border-paper-border text-ink hover:bg-paper-elevated transition-colors"
+        >
+          {isMobileMenuOpen ? <FiX size={20} /> : <FiMenu size={20} />}
+        </button>
+      </nav>
+
+      {/* Mobile Menu */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="md:hidden overflow-hidden border-t border-paper-border bg-paper-elevated"
+          >
+            <div className="px-5 py-4 space-y-3">
+              {navItems.map((item) => (
                 <a
-                  href="#contact"
+                  key={item.name}
+                  href={item.href}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="block px-6 py-3 bg-gradient-to-r from-primary to-secondary rounded-full text-white font-medium text-center"
+                  className="block py-1.5 text-sm text-ink-muted hover:text-ink transition-colors"
                 >
-                  Hire Me
+                  {item.name}
                 </a>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-    </motion.nav>
+              ))}
+              <a
+                href="#contact"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="block w-full text-center px-4 py-2.5 text-sm font-medium bg-ink text-paper rounded-full hover:bg-accent transition-colors"
+              >
+                Get in touch
+              </a>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   )
 }

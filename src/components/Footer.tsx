@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { FiHeart, FiArrowUp } from 'react-icons/fi'
+import { FiArrowUp } from 'react-icons/fi'
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -9,36 +9,31 @@ export default function Footer() {
   }
 
   return (
-    <footer className="relative py-8 border-t border-white/10">
-      {/* Background Gradient */}
-      <div className="absolute inset-0 bg-gradient-to-t from-primary/5 to-transparent pointer-events-none" />
-      
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center justify-center gap-4">
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-gray-400 text-sm flex items-center gap-1"
+    <footer className="relative z-10 border-t border-paper-border/80 py-8 bg-paper/75 backdrop-blur-[2px]">
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <span
+            aria-hidden="true"
+            className="w-7 h-7 rounded-sm border border-accent/60 text-accent font-serif text-xs flex items-center justify-center tracking-tight select-none"
           >
-            © {new Date().getFullYear()} Lochana Bandara. Made with 
-            <FiHeart className="text-red-500 mx-1" /> 
-          </motion.p>
-
-          {/* Back to Top */}
-          <motion.button
-            onClick={scrollToTop}
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-            className="p-3 glass rounded-full text-gray-400 hover:text-primary hover:bg-white/10 transition-all duration-300"
-            aria-label="Back to top"
-          >
-            <FiArrowUp size={20} />
-          </motion.button>
+            LB
+          </span>
+          <p className="font-mono text-xs text-ink-muted">
+            © {new Date().getFullYear()} Lochana Bandara · Sri Lanka
+          </p>
         </div>
+
+        <motion.button
+          type="button"
+          onClick={scrollToTop}
+          whileHover={{ y: -2 }}
+          whileTap={{ scale: 0.96 }}
+          aria-label="Back to top"
+          className="inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted hover:text-ink transition-colors"
+        >
+          Back to top
+          <FiArrowUp className="w-3.5 h-3.5" />
+        </motion.button>
       </div>
     </footer>
   )
