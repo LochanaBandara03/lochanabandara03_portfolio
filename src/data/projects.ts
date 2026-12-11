@@ -41,7 +41,7 @@ export const projects: ProjectItem[] = [
     roleFocus: ['AI Engineering', 'Data Engineering', 'Forward Deployed'],
     overview: [
       'Vouch AI is a multi-agent financial audit system for procure-to-pay data across purchase orders, invoices, payments, and journal entries. It runs an audit as a stateful LangGraph workflow, attaches row-level evidence to every finding, and cites the exact company policy clause each finding breaks.',
-      'Control failures hide in the gaps between tables — a payment made twice, an invoice larger than its purchase order, or a person approving their own payment. Detection is deterministic pandas code that returns verifiable evidence, while LLMs plan the audit, map policy clauses, and write the executive summary with deterministic fallbacks so demos and tests run without an API key.',
+      'Control failures hide in the gaps between tables: a payment made twice, an invoice larger than its purchase order, or a person approving their own payment. Detection is deterministic pandas code that returns verifiable evidence, while LLMs plan the audit, map policy clauses, and write the executive summary with deterministic fallbacks so demos and tests run without an API key.',
     ],
     architecture: [
       {

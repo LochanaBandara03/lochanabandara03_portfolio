@@ -130,7 +130,7 @@ export default function Skills() {
               Technical Stack &amp; Focus Areas
             </h2>
             <p className="text-base text-ink-muted mt-3 max-w-xl">
-              Aligned around Forward Deployed, Data, and AI Engineering — from raw
+              Aligned around Forward Deployed, Data, and AI Engineering, from raw
               ingestion and lakehouse modeling to LLM serving and production APIs.
             </p>
           </div>

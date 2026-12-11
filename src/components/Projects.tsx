@@ -34,7 +34,7 @@ export default function Projects() {
             </h2>
             <p className="text-base text-ink-muted mt-3 max-w-xl">
               Multi-agent AI workflows, retrieval systems, computer vision, and sequence
-              modeling — with an upcoming end-to-end data pipeline case study.
+              modeling, with an upcoming end-to-end data pipeline case study.
             </p>
           </div>
           <a

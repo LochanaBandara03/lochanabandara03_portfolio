@@ -5,6 +5,7 @@ import About from '@/components/About'
 import Skills from '@/components/Skills'
 import Projects from '@/components/Projects'
 import Blog from '@/components/Blog'
+import Workshops from '@/components/Workshops'
 import Contact from '@/components/Contact'
 import Footer from '@/components/Footer'
 import SakuraCanvas from '@/components/SakuraCanvas'
@@ -25,6 +26,8 @@ export default function Home() {
         <Projects />
         <SumiBrushDivider />
         <Blog />
+        <SumiBrushDivider />
+        <Workshops />
         <SumiBrushDivider />
 
         {/* Shared lower wrapper so the bottom Sakura twig spans Contact & Footer cleanly */}

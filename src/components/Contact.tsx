@@ -88,7 +88,7 @@ export default function Contact() {
           aria-hidden="true"
           className="hidden xl:block vertical-marginalia font-mono text-[11px] tracking-[0.22em] text-ink-subtle opacity-55 absolute -left-10 top-0 select-none"
         >
-          05 · CONTACT
+          06 · CONTACT
         </span>
 
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
@@ -101,7 +101,7 @@ export default function Contact() {
             className="lg:col-span-5 space-y-6"
           >
             <div>
-              <p className="font-mono text-xs text-ink-subtle mb-3">05 / Contact</p>
+              <p className="font-mono text-xs text-ink-subtle mb-3">06 / Contact</p>
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.6rem] tracking-tight text-ink">
                 Let&apos;s build something meaningful.
               </h2>

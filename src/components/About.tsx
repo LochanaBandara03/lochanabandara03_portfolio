@@ -98,7 +98,7 @@ export default function About() {
 
             <p className="text-base text-ink-muted leading-relaxed bg-paper/65 backdrop-blur-[1px]">
               My work sits at the intersection of scalable data infrastructure and applied
-              machine learning — building clean ETL/ELT workflows, vector retrieval
+              machine learning, building clean ETL/ELT workflows, vector retrieval
               systems, and containerized APIs that solve real operational problems.
             </p>
 

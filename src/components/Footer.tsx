@@ -9,6 +9,7 @@ const footerLinks = [
   { label: 'Skills', href: '/skills/' },
   { label: 'Projects', href: '/projects/' },
   { label: 'Writing', href: '/writing/' },
+  { label: 'Workshops', href: '/workshops/' },
   { label: 'Contact', href: '/contact/' },
 ]
 

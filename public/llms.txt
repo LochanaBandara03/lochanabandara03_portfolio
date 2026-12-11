@@ -12,6 +12,7 @@
   - Smart Traffic Case Study: https://lochanabandara.com/projects/smart-traffic/
   - LSTM Next Word Case Study: https://lochanabandara.com/projects/lstm-next-word/
   - Technical Writing: https://lochanabandara.com/writing/
+  - Workshops: https://lochanabandara.com/workshops/
   - Contact: https://lochanabandara.com/contact/
 - Email: lochanadisala2003@gmail.com
 - Location: Sri Lanka
@@ -42,3 +43,7 @@
 - [What is RAG? A Super Simple Explanation for Beginners](https://medium.com/@lochanabandara2003/what-is-rag-a-super-simple-explanation-for-beginners-faf4904e164e) (March 17, 2025)
 - [How to Become an Expert in Data Structures and Algorithms](https://medium.com/@lochanabandara2003/how-to-become-an-expert-in-data-structures-and-algorithms-896e74a745a3) (October 30, 2024)
 - [Best supporter of Students - NotebookLM](https://medium.com/@lochanabandara2003/best-supporter-of-students-notebooklm-baadf3eea425) (June 15, 2024)
+
+## Workshops
+
+- **Can Machines See? Let's Find Out!** — Project Jake · JAKE 360 (Day 03), October 20, 2026 (Online, FOE, USJ) — Introduction to Machine Learning session.
