@@ -3,6 +3,16 @@
 > Final-year Computer Engineering undergraduate at the University of Sri Jayewardenepura (2022–2026) specializing in Forward Deployed Engineering, Data Engineering, and AI Engineering.
 
 - Website: https://lochanabandara.com
+- Pages:
+  - About: https://lochanabandara.com/about/
+  - Skills & Capabilities: https://lochanabandara.com/skills/
+  - Projects: https://lochanabandara.com/projects/
+  - Vouch AI Case Study: https://lochanabandara.com/projects/vouch-ai/
+  - Constitution RAG Case Study: https://lochanabandara.com/projects/rag-constitution/
+  - Smart Traffic Case Study: https://lochanabandara.com/projects/smart-traffic/
+  - LSTM Next Word Case Study: https://lochanabandara.com/projects/lstm-next-word/
+  - Technical Writing: https://lochanabandara.com/writing/
+  - Contact: https://lochanabandara.com/contact/
 - Email: lochanadisala2003@gmail.com
 - Location: Sri Lanka
 - GitHub: https://github.com/LochanaBandara03

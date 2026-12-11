@@ -1,18 +1,21 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion'
 import { FiMenu, FiX } from 'react-icons/fi'
 
 const navItems = [
-  { name: 'About', href: '#about' },
-  { name: 'Skills', href: '#skills' },
-  { name: 'Projects', href: '#projects' },
-  { name: 'Writing', href: '#blog' },
-  { name: 'Contact', href: '#contact' },
+  { name: 'About', href: '/about/' },
+  { name: 'Skills', href: '/skills/' },
+  { name: 'Projects', href: '/projects/' },
+  { name: 'Writing', href: '/writing/' },
+  { name: 'Contact', href: '/contact/' },
 ]
 
 export default function Navbar() {
+  const pathname = usePathname()
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const { scrollYProgress } = useScroll()
@@ -47,33 +50,42 @@ export default function Navbar() {
         aria-label="Primary"
         className="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between"
       >
-        <a
-          href="#home"
+        <Link
+          href="/"
           className="font-serif text-xl sm:text-2xl tracking-tight text-ink hover:text-accent transition-colors"
         >
           Lochana Bandara
-        </a>
+        </Link>
 
         {/* Desktop Links */}
         <div className="hidden md:flex items-center gap-8">
-          {navItems.map((item) => (
-            <a
-              key={item.name}
-              href={item.href}
-              className="relative text-sm text-ink-muted hover:text-ink transition-colors group py-1"
+          {navItems.map((item) => {
+            const isActive = pathname === item.href || (item.href !== '/' && pathname?.startsWith(item.href))
+            return (
+              <Link
+                key={item.name}
+                href={item.href}
+                className={`relative text-sm transition-colors group py-1 ${
+                  isActive ? 'text-ink font-medium' : 'text-ink-muted hover:text-ink'
+                }`}
+              >
+                {item.name}
+                <span
+                  className={`absolute bottom-0 left-0 h-px bg-ink transition-all duration-200 ${
+                    isActive ? 'w-full' : 'w-0 group-hover:w-full'
+                  }`}
+                />
+              </Link>
+            )
+          })}
+          <motion.div whileHover={{ y: -1 }} whileTap={{ scale: 0.97 }}>
+            <Link
+              href="/contact/"
+              className="px-4 py-2 text-sm font-medium bg-ink text-paper rounded-full hover:bg-accent transition-colors inline-block"
             >
-              {item.name}
-              <span className="absolute bottom-0 left-0 w-0 h-px bg-ink group-hover:w-full transition-all duration-200" />
-            </a>
-          ))}
-          <motion.a
-            href="#contact"
-            whileHover={{ y: -1 }}
-            whileTap={{ scale: 0.97 }}
-            className="px-4 py-2 text-sm font-medium bg-ink text-paper rounded-full hover:bg-accent transition-colors"
-          >
-            Get in touch
-          </motion.a>
+              Get in touch
+            </Link>
+          </motion.div>
         </div>
 
         {/* Mobile Toggle */}
@@ -100,22 +112,22 @@ export default function Navbar() {
           >
             <div className="px-5 py-4 space-y-3">
               {navItems.map((item) => (
-                <a
+                <Link
                   key={item.name}
                   href={item.href}
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="block py-1.5 text-sm text-ink-muted hover:text-ink transition-colors"
                 >
                   {item.name}
-                </a>
+                </Link>
               ))}
-              <a
-                href="#contact"
+              <Link
+                href="/contact/"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="block w-full text-center px-4 py-2.5 text-sm font-medium bg-ink text-paper rounded-full hover:bg-accent transition-colors"
               >
                 Get in touch
-              </a>
+              </Link>
             </div>
           </motion.div>
         )}

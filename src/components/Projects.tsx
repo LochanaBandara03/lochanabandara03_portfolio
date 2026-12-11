@@ -1,58 +1,12 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { FiGithub, FiArrowUpRight } from 'react-icons/fi'
+import { FiGithub, FiArrowUpRight, FiArrowRight } from 'react-icons/fi'
+import { projects } from '@/data/projects'
 
 const EASE = [0.22, 1, 0.36, 1] as const
-
-const projects = [
-  {
-    index: '01',
-    title: 'Vouch AI — Multi-Agent Financial Audit System',
-    description:
-      'LangGraph procure-to-pay audit workflow combining deterministic pandas rule detection with local FastEmbed + Chroma policy citation and Postgres-checkpointed human-in-the-loop review gates.',
-    image: '/projects/vouch-ai.jpg',
-    tags: [
-      'LangGraph',
-      'FastAPI',
-      'PostgreSQL',
-      'pandas',
-      'FastEmbed',
-      'ChromaDB',
-      'Next.js 15',
-      'Supabase',
-    ],
-    github: 'https://github.com/LochanaBandara03/Vouch-AI',
-  },
-  {
-    index: '02',
-    title: 'RAG-Based AI Assistant on Constitution of Sri Lanka',
-    description:
-      'Built a retrieval-augmented AI assistant delivering source-backed answers to complex constitutional and legal questions without manually reading entire legal documents.',
-    image: '/projects/rag-constitution.jpg',
-    tags: ['RAG', 'LangChain', 'ChromaDB', 'LLaMA 3.2', 'Ollama'],
-    github: '',
-  },
-  {
-    index: '03',
-    title: 'Smart Traffic Light Management System',
-    description:
-      'Engineered a real-time AI traffic control system using computer vision and machine learning to reduce urban intersection congestion through dynamic signal timing.',
-    image: '/projects/traffic-management.jpg',
-    tags: ['YOLOv5', 'Computer Vision', 'Machine Learning', 'Python', 'PyQt5', 'Streamlit'],
-    github: 'https://github.com/LochanaBandara03/Traffic-management-system',
-  },
-  {
-    index: '04',
-    title: 'LSTM-Based Next Word Prediction System',
-    description:
-      "Trained LSTM and GRU sequence models on Shakespeare's Hamlet for context-aware next-word prediction with NLTK preprocessing and an interactive Streamlit interface.",
-    image: '/projects/lstm-prediction.jpg',
-    tags: ['TensorFlow', 'LSTM / GRU', 'Python', 'NLTK', 'Streamlit', 'NumPy'],
-    github: '',
-  },
-]
 
 export default function Projects() {
   return (
@@ -145,20 +99,28 @@ export default function Projects() {
                     ))}
                   </div>
 
-                  {project.github && (
-                    <div className="pt-3 border-t border-paper-border">
+                  <div className="pt-3 border-t border-paper-border flex items-center justify-between gap-4">
+                    <Link
+                      href={`/projects/${project.slug}/`}
+                      className="inline-flex items-center gap-1.5 font-mono text-xs text-ink hover:text-accent transition-colors"
+                    >
+                      <span>Case study</span>
+                      <FiArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+
+                    {project.github && (
                       <a
                         href={project.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 font-mono text-xs text-ink hover:text-accent transition-colors"
+                        className="inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted hover:text-accent transition-colors"
                       >
                         <FiGithub className="w-3.5 h-3.5" />
-                        <span>View repository</span>
+                        <span>Repository</span>
                         <FiArrowUpRight className="w-3.5 h-3.5" />
                       </a>
-                    </div>
-                  )}
+                    )}
+                  </div>
                 </div>
               </div>
             </motion.article>

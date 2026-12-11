@@ -1,7 +1,16 @@
 'use client'
 
+import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { FiArrowUp } from 'react-icons/fi'
+
+const footerLinks = [
+  { label: 'About', href: '/about/' },
+  { label: 'Skills', href: '/skills/' },
+  { label: 'Projects', href: '/projects/' },
+  { label: 'Writing', href: '/writing/' },
+  { label: 'Contact', href: '/contact/' },
+]
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -22,6 +31,18 @@ export default function Footer() {
             © {new Date().getFullYear()} Lochana Bandara · Sri Lanka
           </p>
         </div>
+
+        <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-4">
+          {footerLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="font-mono text-xs text-ink-muted hover:text-ink transition-colors"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
 
         <motion.button
           type="button"
