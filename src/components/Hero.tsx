@@ -50,7 +50,7 @@ export default function Hero() {
     <section
       ref={sectionRef}
       id="home"
-      className="relative overflow-hidden pt-36 pb-16 sm:pt-20 sm:pb-20"
+      className="relative overflow-hidden pt-14 pb-16 sm:pt-20 sm:pb-20"
     >
       {/* Sumi-e Sakura Branch Artwork with scroll parallax + organic wind sway */}
       <motion.div
@@ -59,7 +59,7 @@ export default function Hero() {
         initial={{ opacity: 0, x: 24 }}
         animate={{ opacity: 0.92, x: 0 }}
         transition={{ duration: 0.9, ease: EASE }}
-        className="pointer-events-none select-none absolute right-0 top-2 sm:top-4 lg:top-0 w-[260px] sm:w-[520px] lg:w-[680px] z-0"
+        className="pointer-events-none select-none absolute right-0 top-6 sm:top-4 lg:top-0 w-[340px] sm:w-[520px] lg:w-[680px] z-0"
       >
         <motion.div
           animate={{ rotate: [0, 1.4, -0.6, 1.0, 0] }}
