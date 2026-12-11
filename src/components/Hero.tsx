@@ -91,9 +91,9 @@ export default function Hero() {
 
         <div className="max-w-2xl">
           <motion.h1
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: EASE }}
+            initial={{ y: 12 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.55, ease: EASE }}
             className="font-serif text-4xl sm:text-5xl lg:text-[3.85rem] leading-[1.06] tracking-tight text-ink mb-8"
           >
             Engineering data and AI systems{' '}
@@ -226,9 +226,9 @@ export default function Hero() {
                   {stage.step}
                 </span>
                 <div>
-                  <h2 className="text-sm font-semibold text-ink leading-snug">
+                  <h3 className="text-sm font-semibold text-ink leading-snug">
                     {stage.title}
-                  </h2>
+                  </h3>
                   <p className="font-mono text-xs text-ink-subtle mt-1">
                     {stage.detail}
                   </p>

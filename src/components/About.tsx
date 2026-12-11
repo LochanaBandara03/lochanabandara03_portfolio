@@ -126,6 +126,31 @@ export default function About() {
                 </span>
               </div>
             </motion.div>
+
+            {/* Concise Q&A for AEO & AI Answer Engines */}
+            <div className="pt-4 space-y-2.5">
+              <p className="font-mono text-[11px] text-ink-subtle uppercase tracking-wider">
+                Quick Answers
+              </p>
+              <details className="gallery-plate rounded-sm p-4 group">
+                <summary className="cursor-pointer font-medium text-sm text-ink list-none flex items-center justify-between gap-2">
+                  <span>What roles is Lochana Bandara targeting?</span>
+                  <span className="font-mono text-xs text-ink-subtle group-open:rotate-45 transition-transform">+</span>
+                </summary>
+                <p className="text-sm text-ink-muted leading-relaxed mt-2.5">
+                  Lochana Bandara is targeting Forward Deployed Engineer, Data Engineer, and AI Engineer roles, focusing on production data pipelines, retrieval-augmented AI systems, and end-to-end software delivery.
+                </p>
+              </details>
+              <details className="gallery-plate rounded-sm p-4 group">
+                <summary className="cursor-pointer font-medium text-sm text-ink list-none flex items-center justify-between gap-2">
+                  <span>What is Vouch AI and how does it work?</span>
+                  <span className="font-mono text-xs text-ink-subtle group-open:rotate-45 transition-transform">+</span>
+                </summary>
+                <p className="text-sm text-ink-muted leading-relaxed mt-2.5">
+                  Vouch AI is a multi-agent procure-to-pay financial audit system built with LangGraph, FastAPI, pandas, FastEmbed, ChromaDB, and PostgreSQL. Deterministic rules detect anomalies with evidence, a compliance agent cites company policy clauses, and high-risk findings pause at a Postgres-checkpointed human review gate.
+                </p>
+              </details>
+            </div>
           </motion.div>
         </div>
       </div>

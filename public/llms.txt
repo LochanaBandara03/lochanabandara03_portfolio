@@ -1,0 +1,34 @@
+# Lochana Bandara
+
+> Final-year Computer Engineering undergraduate at the University of Sri Jayewardenepura (2022–2026) specializing in Forward Deployed Engineering, Data Engineering, and AI Engineering.
+
+- Website: https://lochanabandara.com
+- Email: lochanadisala2003@gmail.com
+- Location: Sri Lanka
+- GitHub: https://github.com/LochanaBandara03
+- LinkedIn: https://www.linkedin.com/in/lochana-bandara-51a723232/
+- Medium: https://medium.com/@lochanabandara2003
+
+## Core Capabilities
+
+- **Data Engineering & Warehousing:** Python, SQL, PySpark, dbt, Apache Airflow, Dagster, Apache Kafka, DuckDB, PostgreSQL, MongoDB, ETL/ELT, Data Modeling.
+- **AI & Machine Learning Engineering:** PyTorch, TensorFlow, Scikit-learn, LangChain, LangGraph, RAG & Hybrid Search, ChromaDB / pgvector, Hugging Face, Ollama / vLLM, MLflow, Evaluation & Guardrails.
+- **Forward Deployed & Production Systems:** FastAPI, Docker, Kubernetes Basics, GitHub Actions CI/CD, Linux, REST & GraphQL, Next.js, TypeScript, Streamlit, Observability.
+- **Computer Engineering Foundations:** C++, MATLAB, Data Structures & Algorithms, OpenCV / YOLO, NLP, System Design, Git.
+
+## Featured Projects
+
+1. **Vouch AI — Multi-Agent Financial Audit System** (https://github.com/LochanaBandara03/Vouch-AI)
+   - LangGraph procure-to-pay audit workflow combining deterministic pandas rule detection with local FastEmbed + Chroma policy citation and Postgres-checkpointed human-in-the-loop review gates.
+2. **RAG-Based AI Assistant on Constitution of Sri Lanka**
+   - Retrieval-augmented AI assistant delivering source-backed answers to complex constitutional and legal questions using LangChain, ChromaDB, LLaMA 3.2, and Ollama.
+3. **Smart Traffic Light Management System** (https://github.com/LochanaBandara03/Traffic-management-system)
+   - Real-time AI traffic control system using YOLOv5 computer vision and machine learning to reduce urban intersection congestion.
+4. **LSTM-Based Next Word Prediction System**
+   - Sequence modeling system trained on Shakespeare's Hamlet using TensorFlow LSTM/GRU, NLTK, and Streamlit.
+
+## Writing
+
+- [What is RAG? A Super Simple Explanation for Beginners](https://medium.com/@lochanabandara2003/what-is-rag-a-super-simple-explanation-for-beginners-faf4904e164e) (March 17, 2025)
+- [How to Become an Expert in Data Structures and Algorithms](https://medium.com/@lochanabandara2003/how-to-become-an-expert-in-data-structures-and-algorithms-896e74a745a3) (October 30, 2024)
+- [Best supporter of Students - NotebookLM](https://medium.com/@lochanabandara2003/best-supporter-of-students-notebooklm-baadf3eea425) (June 15, 2024)
