@@ -68,7 +68,7 @@ export default function About() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.6, delay: 0.2, ease: EASE }}
-              className="mt-8 max-w-[290px] sm:max-w-[320px]"
+              className="mt-8 mx-auto lg:mx-0 max-w-[290px] sm:max-w-[320px]"
             >
               <Image
                 src="/lochana-sumie.jpg"
