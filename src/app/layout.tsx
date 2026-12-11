@@ -25,7 +25,7 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 })
 
-const siteUrl = 'https://itslochana.me'
+const siteUrl = 'https://lochanabandara.com'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

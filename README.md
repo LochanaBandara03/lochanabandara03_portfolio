@@ -2,7 +2,7 @@
 
 A minimalist, Swiss paper-inspired personal portfolio for **Lochana Bandara**, a final-year Computer Engineering undergraduate at the University of Sri Jayewardenepura focused on **Forward Deployed Engineering**, **Data Engineering**, and **AI Engineering**.
 
-**Live Site:** [itslochana.me](https://itslochana.me)
+**Live Site:** [lochanabandara.com](https://lochanabandara.com)
 
 ## Features
 
@@ -84,7 +84,7 @@ By default, the contact form falls back to opening a pre-filled `mailto:` draft.
 
 **Lochana Bandara**
 
-- Website: [itslochana.me](https://itslochana.me)
+- Website: [lochanabandara.com](https://lochanabandara.com)
 - GitHub: [@LochanaBandara03](https://github.com/LochanaBandara03)
 - LinkedIn: [Lochana Bandara](https://www.linkedin.com/in/lochana-bandara-51a723232/)
 - Medium: [@lochanabandara2003](https://medium.com/@lochanabandara2003)

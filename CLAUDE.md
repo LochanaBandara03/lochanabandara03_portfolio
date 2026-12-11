@@ -1,6 +1,6 @@
 # CLAUDE.md — Portfolio Design System, Architecture & Roadmap
 
-This file is the source of truth for the visual style, positioning, codebase conventions, and future iterations of Lochana Bandara's portfolio (`itslochana.me`).
+This file is the source of truth for the visual style, positioning, codebase conventions, and future iterations of Lochana Bandara's portfolio (`lochanabandara.com`).
 
 ---
 
@@ -42,7 +42,7 @@ This file is the source of truth for the visual style, positioning, codebase con
 
 ## 3. SEO Implementation
 
-- **Metadata (`src/app/layout.tsx`):** `metadataBase: https://itslochana.me`, canonical `/`, OpenGraph, Twitter Card, and `robots` directives targeting `Forward Deployed Engineer`, `Data Engineer`, and `AI Engineer`.
+- **Metadata (`src/app/layout.tsx`):** `metadataBase: https://lochanabandara.com`, canonical `/`, OpenGraph, Twitter Card, and `robots` directives targeting `Forward Deployed Engineer`, `Data Engineer`, and `AI Engineer`.
 - **Structured Data:** `Person` and `WebSite` JSON-LD injected in `src/app/layout.tsx`.
 - **Crawl Files:** `src/app/sitemap.ts` and `src/app/robots.ts` configured with `export const dynamic = 'force-static'` so `next build` emits static `sitemap.xml` and `robots.txt` into `out/`.
 
