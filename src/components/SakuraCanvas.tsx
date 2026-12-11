@@ -105,7 +105,7 @@ export default function SakuraCanvas() {
       }
     }
 
-    window.addEventListener('resize', resize)
+    window.addEventListener('resize', resize, { passive: true })
     window.addEventListener('mousemove', handleMouseMove, { passive: true })
     window.addEventListener('mouseleave', handleMouseLeave)
     window.addEventListener('click', handleClick, { passive: true })
@@ -154,12 +154,14 @@ export default function SakuraCanvas() {
         if (mouse.active) {
           const dx = p.x - mouse.x
           const dy = p.y - mouse.y
-          const dist = Math.hypot(dx, dy)
           const radius = 120
-          if (dist > 0 && dist < radius) {
-            const force = (1 - dist / radius) * 1.35
-            p.x += (dx / dist) * force
-            p.y += (dy / dist) * force * 0.5
+          if (Math.abs(dx) < radius && Math.abs(dy) < radius) {
+            const dist = Math.hypot(dx, dy)
+            if (dist > 0 && dist < radius) {
+              const force = (1 - dist / radius) * 1.35
+              p.x += (dx / dist) * force
+              p.y += (dy / dist) * force * 0.5
+            }
           }
         }
 
@@ -173,13 +175,26 @@ export default function SakuraCanvas() {
         drawPetal(petals[i])
       }
 
-      animationId = requestAnimationFrame(tick)
+      if (!document.hidden) {
+        animationId = requestAnimationFrame(tick)
+      }
     }
 
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        cancelAnimationFrame(animationId)
+      } else {
+        cancelAnimationFrame(animationId)
+        animationId = requestAnimationFrame(tick)
+      }
+    }
+
+    document.addEventListener('visibilitychange', handleVisibilityChange)
     animationId = requestAnimationFrame(tick)
 
     return () => {
       cancelAnimationFrame(animationId)
+      document.removeEventListener('visibilitychange', handleVisibilityChange)
       window.removeEventListener('resize', resize)
       window.removeEventListener('mousemove', handleMouseMove)
       window.removeEventListener('mouseleave', handleMouseLeave)

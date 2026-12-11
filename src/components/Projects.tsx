@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { FiGithub, FiArrowUpRight, FiArrowRight } from 'react-icons/fi'
 import { projects } from '@/data/projects'
 
@@ -20,7 +20,7 @@ export default function Projects() {
           03 · SELECTED WORK
         </span>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
@@ -46,11 +46,11 @@ export default function Projects() {
             More on GitHub
             <FiArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </a>
-        </motion.div>
+        </m.div>
 
         <div className="grid md:grid-cols-2 gap-6">
           {projects.map((project, idx) => (
-            <motion.article
+            <m.article
               key={project.title}
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -70,6 +70,7 @@ export default function Projects() {
                   src={project.image}
                   alt={project.title}
                   fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover mix-blend-multiply group-hover:scale-105 transition-transform duration-500 ease-out"
                 />
               </div>
@@ -123,7 +124,7 @@ export default function Projects() {
                   </div>
                 </div>
               </div>
-            </motion.article>
+            </m.article>
           ))}
         </div>
       </div>

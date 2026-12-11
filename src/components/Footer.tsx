@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { FiArrowUp } from 'react-icons/fi'
 
 const footerLinks = [
@@ -45,7 +45,7 @@ export default function Footer() {
           ))}
         </nav>
 
-        <motion.button
+        <m.button
           type="button"
           onClick={scrollToTop}
           whileHover={{ y: -2 }}
@@ -55,7 +55,7 @@ export default function Footer() {
         >
           Back to top
           <FiArrowUp className="w-3.5 h-3.5" />
-        </motion.button>
+        </m.button>
       </div>
     </footer>
   )

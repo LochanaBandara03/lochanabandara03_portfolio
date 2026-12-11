@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { FiArrowUpRight } from 'react-icons/fi'
 
 const EASE = [0.22, 1, 0.36, 1] as const
@@ -45,7 +45,7 @@ export default function Blog() {
           04 · WRITING
         </span>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.1 }}
@@ -67,11 +67,11 @@ export default function Blog() {
             All articles on Medium
             <FiArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </a>
-        </motion.div>
+        </m.div>
 
         <div className="grid md:grid-cols-3 gap-6">
           {blogPosts.map((post, idx) => (
-            <motion.a
+            <m.a
               key={post.title}
               href={post.link}
               target="_blank"
@@ -88,6 +88,7 @@ export default function Blog() {
                   src={post.image}
                   alt={post.title}
                   fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover mix-blend-multiply group-hover:scale-105 transition-transform duration-500 ease-out"
                 />
               </div>
@@ -110,7 +111,7 @@ export default function Blog() {
                   <FiArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </div>
               </div>
-            </motion.a>
+            </m.a>
           ))}
         </div>
       </div>

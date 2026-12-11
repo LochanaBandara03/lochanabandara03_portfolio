@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion'
+import { m, useScroll, useSpring, AnimatePresence } from 'framer-motion'
 import { FiMenu, FiX } from 'react-icons/fi'
 
 const navItems = [
@@ -41,7 +41,7 @@ export default function Navbar() {
       }`}
     >
       {/* Top Scroll Progress Hairline */}
-      <motion.div
+      <m.div
         aria-hidden="true"
         style={{ scaleX }}
         className="h-[2px] bg-ink origin-left fixed top-0 left-0 right-0 z-50"
@@ -59,7 +59,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Links */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-5 lg:gap-7">
           {navItems.map((item) => {
             const isActive = pathname === item.href || (item.href !== '/' && pathname?.startsWith(item.href))
             return (
@@ -79,14 +79,14 @@ export default function Navbar() {
               </Link>
             )
           })}
-          <motion.div whileHover={{ y: -1 }} whileTap={{ scale: 0.97 }}>
+          <m.div whileHover={{ y: -1 }} whileTap={{ scale: 0.97 }}>
             <Link
               href="/contact/"
-              className="px-4 py-2 text-sm font-medium bg-ink text-paper rounded-full hover:bg-accent transition-colors inline-block"
+              className="px-4 py-2 text-sm font-medium bg-ink text-paper rounded-sm hover:bg-accent transition-colors inline-block"
             >
               Get in touch
             </Link>
-          </motion.div>
+          </m.div>
         </div>
 
         {/* Mobile Toggle */}
@@ -95,7 +95,7 @@ export default function Navbar() {
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           aria-label="Toggle navigation menu"
           aria-expanded={isMobileMenuOpen}
-          className="md:hidden p-2 rounded-lg border border-paper-border text-ink hover:bg-paper-elevated transition-colors"
+          className="md:hidden p-2 rounded-sm border border-paper-border text-ink hover:bg-paper-elevated transition-colors"
         >
           {isMobileMenuOpen ? <FiX size={20} /> : <FiMenu size={20} />}
         </button>
@@ -104,7 +104,7 @@ export default function Navbar() {
       {/* Mobile Menu */}
       <AnimatePresence>
         {isMobileMenuOpen && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
@@ -125,12 +125,12 @@ export default function Navbar() {
               <Link
                 href="/contact/"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="block w-full text-center px-4 py-2.5 text-sm font-medium bg-ink text-paper rounded-full hover:bg-accent transition-colors"
+                className="block w-full text-center px-4 py-2.5 text-sm font-medium bg-ink text-paper rounded-sm hover:bg-accent transition-colors"
               >
                 Get in touch
               </Link>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </header>

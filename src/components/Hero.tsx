@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { m, useScroll, useTransform } from 'framer-motion'
 import Image from 'next/image'
 import { FiGithub, FiLinkedin, FiArrowDownRight } from 'react-icons/fi'
 import { SiMedium } from 'react-icons/si'
@@ -53,15 +53,15 @@ export default function Hero() {
       className="relative overflow-hidden pt-14 pb-16 sm:pt-20 sm:pb-20"
     >
       {/* Sumi-e Sakura Branch Artwork with scroll parallax + organic wind sway */}
-      <motion.div
+      <m.div
         aria-hidden="true"
         style={{ y: branchY, scale: branchScale }}
         initial={{ opacity: 0, x: 24 }}
-        animate={{ opacity: 0.92, x: 0 }}
+        animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.9, ease: EASE }}
-        className="pointer-events-none select-none absolute right-0 top-6 sm:top-4 lg:top-0 w-[340px] sm:w-[520px] lg:w-[680px] z-0"
+        className="pointer-events-none select-none absolute right-0 top-6 sm:top-4 lg:top-0 w-[280px] sm:w-[520px] lg:w-[680px] z-0"
       >
-        <motion.div
+        <m.div
           animate={{ rotate: [0, 1.4, -0.6, 1.0, 0] }}
           transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
           style={{ transformOrigin: 'right center' }}
@@ -72,14 +72,14 @@ export default function Hero() {
             width={1376}
             height={768}
             priority
-            className="w-full h-auto mix-blend-multiply"
+            className="w-full h-auto mix-blend-multiply opacity-30 sm:opacity-90"
           />
-        </motion.div>
-      </motion.div>
+        </m.div>
+      </m.div>
 
       <div className="relative z-20 max-w-5xl mx-auto px-5 sm:px-8">
         {/* Vertical editorial marginalia (English only) */}
-        <motion.span
+        <m.span
           aria-hidden="true"
           initial={{ opacity: 0 }}
           animate={{ opacity: 0.55 }}
@@ -87,10 +87,10 @@ export default function Hero() {
           className="hidden xl:block vertical-marginalia font-mono text-[11px] tracking-[0.22em] text-ink-subtle absolute -left-10 top-2 select-none"
         >
           INK &amp; SAKURA · DATA &amp; AI
-        </motion.span>
+        </m.span>
 
         <div className="max-w-2xl">
-          <motion.h1
+          <m.h1
             initial={{ y: 12 }}
             animate={{ y: 0 }}
             transition={{ duration: 0.55, ease: EASE }}
@@ -106,7 +106,7 @@ export default function Hero() {
                 preserveAspectRatio="none"
                 className="absolute -bottom-2 left-0 w-full h-3 overflow-visible"
               >
-                <motion.path
+                <m.path
                   d="M 2 9 Q 70 3, 140 8 T 238 6"
                   stroke="#141413"
                   strokeWidth="2.2"
@@ -118,10 +118,10 @@ export default function Hero() {
               </svg>
             </span>
             .
-          </motion.h1>
+          </m.h1>
 
           {/* Monospace Identity Block */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: -12 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, delay: 0.16, ease: EASE }}
@@ -130,9 +130,9 @@ export default function Hero() {
             <p className="text-ink font-medium">Lochana Bandara</p>
             <p>Final-Year Computer Engineering · University of Sri Jayewardenepura</p>
             <p>Focus: Forward Deployed · Data Engineering · AI Engineering</p>
-          </motion.div>
+          </m.div>
 
-          <motion.p
+          <m.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.22, ease: EASE }}
@@ -141,16 +141,16 @@ export default function Hero() {
             I design reliable data pipelines, retrieval-augmented AI systems, and
             production software that turn complex engineering problems into measurable
             real-world outcomes.
-          </motion.p>
+          </m.p>
 
           {/* Primary CTAs */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.28, ease: EASE }}
             className="flex flex-wrap items-center gap-3 mb-10"
           >
-            <motion.a
+            <m.a
               href="#skills"
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.98 }}
@@ -158,26 +158,26 @@ export default function Hero() {
             >
               Explore capabilities
               <FiArrowDownRight className="w-4 h-4" />
-            </motion.a>
-            <motion.a
+            </m.a>
+            <m.a
               href="#contact"
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.98 }}
               className="inline-flex items-center px-5 py-2.5 text-sm font-medium border border-paper-border bg-paper-elevated text-ink rounded-sm hover:border-ink transition-colors"
             >
               Contact me
-            </motion.a>
-          </motion.div>
+            </m.a>
+          </m.div>
 
           {/* Social Links */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.36 }}
             className="flex items-center gap-5"
           >
             {socialLinks.map((social) => (
-              <motion.a
+              <m.a
                 key={social.label}
                 href={social.href}
                 target="_blank"
@@ -188,13 +188,13 @@ export default function Hero() {
               >
                 <social.icon className="w-4 h-4" />
                 <span>{social.label}</span>
-              </motion.a>
+              </m.a>
             ))}
-          </motion.div>
+          </m.div>
         </div>
 
         {/* Gallery-Print 4-Step Architecture Strip */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.4, ease: EASE }}
@@ -215,7 +215,7 @@ export default function Hero() {
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {pipelineStages.map((stage, idx) => (
-              <motion.div
+              <m.div
                 key={stage.step}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -233,10 +233,10 @@ export default function Hero() {
                     {stage.detail}
                   </p>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   )

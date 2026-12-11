@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import { FiCheck, FiCopy, FiGithub, FiLinkedin, FiMail, FiMapPin, FiSend } from 'react-icons/fi'
 import { SiMedium } from 'react-icons/si'
 
@@ -93,7 +93,7 @@ export default function Contact() {
 
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Column: Direct Details */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -122,7 +122,7 @@ export default function Contact() {
                     {EMAIL}
                   </span>
                 </a>
-                <motion.button
+                <m.button
                   type="button"
                   whileTap={{ scale: 0.95 }}
                   onClick={handleCopyEmail}
@@ -131,7 +131,7 @@ export default function Contact() {
                 >
                   <AnimatePresence mode="wait" initial={false}>
                     {copied ? (
-                      <motion.span
+                      <m.span
                         key="copied"
                         initial={{ opacity: 0, y: 2 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -140,9 +140,9 @@ export default function Contact() {
                       >
                         <FiCheck className="w-3.5 h-3.5" />
                         Copied
-                      </motion.span>
+                      </m.span>
                     ) : (
-                      <motion.span
+                      <m.span
                         key="copy"
                         initial={{ opacity: 0, y: 2 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -151,10 +151,10 @@ export default function Contact() {
                       >
                         <FiCopy className="w-3.5 h-3.5" />
                         Copy
-                      </motion.span>
+                      </m.span>
                     )}
                   </AnimatePresence>
-                </motion.button>
+                </m.button>
               </div>
 
               <div className="gallery-plate rounded-sm p-4 flex items-center gap-3">
@@ -167,7 +167,7 @@ export default function Contact() {
 
             <div className="flex items-center gap-3 pt-2">
               {socialLinks.map((social) => (
-                <motion.a
+                <m.a
                   key={social.label}
                   href={social.href}
                   target="_blank"
@@ -178,13 +178,13 @@ export default function Contact() {
                   className="p-2.5 rounded-sm border border-paper-border bg-paper-elevated text-ink-muted hover:text-accent hover:border-ink transition-colors"
                 >
                   <social.icon className="w-4 h-4" />
-                </motion.a>
+                </m.a>
               ))}
             </div>
-          </motion.div>
+          </m.div>
 
           {/* Right Column: Contact Form */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -257,7 +257,7 @@ export default function Contact() {
                 />
               </div>
 
-              <motion.button
+              <m.button
                 type="submit"
                 disabled={status === 'submitting'}
                 whileHover={{ y: -1 }}
@@ -266,7 +266,7 @@ export default function Contact() {
               >
                 <FiSend className="w-4 h-4" />
                 {status === 'submitting' ? 'Sending...' : 'Send message'}
-              </motion.button>
+              </m.button>
 
               {status === 'success' && (
                 <p className="font-mono text-xs text-accent">
@@ -279,7 +279,7 @@ export default function Contact() {
                 </p>
               )}
             </form>
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>

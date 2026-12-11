@@ -18,7 +18,7 @@ const config: Config = {
         ink: {
           DEFAULT: '#141413',
           muted: '#57534E',
-          subtle: '#78716C',
+          subtle: '#66615B',
         },
         accent: {
           DEFAULT: '#1E3A8A',

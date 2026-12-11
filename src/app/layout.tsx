@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Newsreader, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
+import MotionProvider from '@/components/MotionProvider'
 
 const newsreader = Newsreader({
   subsets: ['latin'],
@@ -239,7 +240,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        {children}
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   )

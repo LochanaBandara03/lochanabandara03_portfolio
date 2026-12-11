@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { FiCalendar, FiMonitor } from 'react-icons/fi'
 
 const EASE = [0.22, 1, 0.36, 1] as const
@@ -33,7 +33,7 @@ export default function Workshops() {
           05 · WORKSHOPS
         </span>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
@@ -48,11 +48,11 @@ export default function Workshops() {
             Community sessions and hands-on workshops sharing practical machine learning,
             computer vision, and engineering foundations.
           </p>
-        </motion.div>
+        </m.div>
 
         <div className="grid gap-6">
           {workshops.map((workshop, idx) => (
-            <motion.article
+            <m.article
               key={workshop.title}
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -67,11 +67,12 @@ export default function Workshops() {
                 className="absolute top-0 left-0 h-[2px] w-0 bg-ink group-hover:w-full transition-all duration-300 ease-out z-20"
               />
 
-              <div className="relative aspect-video md:aspect-auto md:col-span-5 bg-paper overflow-hidden border-b md:border-b-0 md:border-r border-paper-border">
+              <div className="relative aspect-video md:aspect-auto md:min-h-[220px] md:col-span-5 bg-paper overflow-hidden border-b md:border-b-0 md:border-r border-paper-border">
                 <Image
                   src={workshop.image}
                   alt={workshop.title}
                   fill
+                  sizes="(max-width: 768px) 100vw, 42vw"
                   className="object-cover mix-blend-multiply group-hover:scale-105 transition-transform duration-500 ease-out"
                 />
               </div>
@@ -112,7 +113,7 @@ export default function Workshops() {
                   ))}
                 </div>
               </div>
-            </motion.article>
+            </m.article>
           ))}
         </div>
       </div>

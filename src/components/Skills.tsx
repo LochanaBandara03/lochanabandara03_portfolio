@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useMemo } from 'react'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
@@ -117,7 +117,7 @@ export default function Skills() {
           02 · CAPABILITIES
         </span>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -151,28 +151,23 @@ export default function Skills() {
                   type="button"
                   onClick={() => setActiveLens(filter.id)}
                   className={`relative px-3.5 py-1.5 rounded-sm font-mono text-xs transition-colors ${
-                    isActive ? 'text-paper' : 'text-ink-muted hover:text-ink'
+                    isActive
+                      ? 'bg-ink text-paper'
+                      : 'text-ink-muted hover:text-ink'
                   }`}
                 >
-                  {isActive && (
-                    <motion.span
-                      layoutId="activeRolePlate"
-                      transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                      className="absolute inset-0 rounded-sm bg-ink"
-                    />
-                  )}
-                  <span className="relative z-10">{filter.label}</span>
+                  <span>{filter.label}</span>
                 </button>
               )
             })}
           </div>
-        </motion.div>
+        </m.div>
 
         <div className="grid md:grid-cols-2 gap-6">
           {orderedDomains.map((domain, idx) => {
             const isPrimary = activeLens !== 'ALL' && domain.primaryFor.includes(activeLens)
             return (
-              <motion.div
+              <m.div
                 key={domain.code}
                 layout
                 initial={{ opacity: 0, y: 18 }}
@@ -218,17 +213,17 @@ export default function Skills() {
 
                 <div className="flex flex-wrap gap-2">
                   {domain.items.map((tech) => (
-                    <motion.span
+                    <m.span
                       key={tech}
                       whileHover={{ y: -1 }}
                       transition={{ duration: 0.15 }}
                       className="font-mono text-xs px-2.5 py-1 rounded-sm bg-paper border border-paper-border text-ink hover:border-ink transition-colors"
                     >
                       {tech}
-                    </motion.span>
+                    </m.span>
                   ))}
                 </div>
-              </motion.div>
+              </m.div>
             )
           })}
         </div>

@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
@@ -15,7 +15,7 @@ export default function About() {
   return (
     <section id="about" className="relative overflow-hidden py-24">
       {/* Subtle Sumi-e Mist & Pine Wash */}
-      <motion.div
+      <m.div
         aria-hidden="true"
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 0.32 }}
@@ -30,7 +30,7 @@ export default function About() {
           height={768}
           className="w-full max-w-4xl mx-auto h-auto mix-blend-multiply"
         />
-      </motion.div>
+      </m.div>
 
       <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8">
         {/* Vertical editorial marginalia */}
@@ -43,7 +43,7 @@ export default function About() {
 
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Column */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.1 }}
@@ -54,7 +54,7 @@ export default function About() {
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.6rem] leading-tight tracking-tight text-ink">
               From raw data pipelines to deployed intelligence.
             </h2>
-            <motion.div
+            <m.div
               initial={{ scaleX: 0 }}
               whileInView={{ scaleX: 1 }}
               viewport={{ once: true, amount: 0.25 }}
@@ -63,7 +63,7 @@ export default function About() {
             />
 
             {/* Sumi-e Stylized Portrait */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
@@ -77,11 +77,11 @@ export default function About() {
                 height={1024}
                 className="w-full h-auto mix-blend-multiply select-none"
               />
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
 
           {/* Right Column */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
@@ -105,7 +105,7 @@ export default function About() {
             {/* Quick Snapshot Strip */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
               {focusHighlights.map((item, idx) => (
-                <motion.div
+                <m.div
                   key={item.label}
                   initial={{ opacity: 0, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -119,12 +119,12 @@ export default function About() {
                   <p className="text-xs sm:text-sm font-medium text-ink mt-1">
                     {item.value}
                   </p>
-                </motion.div>
+                </m.div>
               ))}
             </div>
 
             {/* Education Plate */}
-            <motion.div
+            <m.div
               whileHover={{ y: -2 }}
               transition={{ duration: 0.2, ease: EASE }}
               className="gallery-plate gallery-plate-hover rounded-sm p-5 mt-4"
@@ -142,7 +142,7 @@ export default function About() {
                   2022 – 2026
                 </span>
               </div>
-            </motion.div>
+            </m.div>
 
             {/* Concise Q&A for AEO & AI Answer Engines */}
             <div className="pt-4 space-y-2.5">
@@ -168,7 +168,7 @@ export default function About() {
                 </p>
               </details>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>

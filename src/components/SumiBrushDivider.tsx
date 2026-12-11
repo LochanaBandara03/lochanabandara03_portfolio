@@ -1,6 +1,6 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 
 export default function SumiBrushDivider() {
   return (
@@ -11,7 +11,7 @@ export default function SumiBrushDivider() {
         preserveAspectRatio="none"
         className="w-full h-3.5 overflow-visible"
       >
-        <motion.path
+        <m.path
           d="M 0 9 Q 180 4, 380 9 T 760 8 Q 900 11, 1000 9"
           stroke="#141413"
           strokeOpacity="0.22"
@@ -22,7 +22,7 @@ export default function SumiBrushDivider() {
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
         />
-        <motion.path
+        <m.path
           d="M 40 12 Q 260 10, 520 11 T 940 10"
           stroke="#141413"
           strokeOpacity="0.09"

@@ -30,6 +30,15 @@
     background-color: #141413;
     color: #F2EFE9;
   }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
 }
 
 @layer components {
@@ -51,6 +60,11 @@
   .vertical-marginalia {
     writing-mode: vertical-rl;
     text-orientation: mixed;
+  }
+
+  .cv-section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 640px;
   }
 }
 
