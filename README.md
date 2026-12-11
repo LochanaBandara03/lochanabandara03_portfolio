@@ -69,6 +69,7 @@ By default, the contact form falls back to opening a pre-filled `mailto:` draft.
 │       ├── Hero.tsx        # Typographic hero + system architecture flow
 │       ├── About.tsx       # Bio & USJ Computer Engineering education
 │       ├── Skills.tsx      # 4 capability pillars (Data, AI/ML, Deploy, Core)
+│       ├── Projects.tsx    # Curated AI & engineering projects
 │       ├── Blog.tsx        # Medium articles grid
 │       ├── Contact.tsx     # Copy-email + Web3Forms / mailto contact form
 │       └── Footer.tsx      # Minimal footer & back-to-top

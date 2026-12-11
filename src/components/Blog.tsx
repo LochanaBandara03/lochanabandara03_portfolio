@@ -11,8 +11,7 @@ const blogPosts = [
     title: 'What is RAG? A Super Simple Explanation for Beginners',
     description:
       "Explain RAG in simple terms, show how it works, and give you real-world examples of where it's used.",
-    image:
-      'https://miro.medium.com/v2/resize:fit:1100/format:webp/1*X0zFNBrzFbl9iQF1ZWBGnA.png',
+    image: '/blog/rag-article.jpg',
     date: 'March 17, 2025',
     link: 'https://medium.com/@lochanabandara2003/what-is-rag-a-super-simple-explanation-for-beginners-faf4904e164e',
   },
@@ -20,8 +19,7 @@ const blogPosts = [
     title: 'How to Become an Expert in Data Structures and Algorithms',
     description:
       'Data structures organize data efficiently, making programs faster and more effective.',
-    image:
-      'https://miro.medium.com/v2/resize:fit:1100/format:webp/0*sqotwJAmSTktaECT',
+    image: '/blog/dsa-article.jpg',
     date: 'October 30, 2024',
     link: 'https://medium.com/@lochanabandara2003/how-to-become-an-expert-in-data-structures-and-algorithms-896e74a745a3',
   },
@@ -29,8 +27,7 @@ const blogPosts = [
     title: 'Best supporter of Students - NotebookLM',
     description:
       'NotebookLM with Gemini 1.5 enhances studying with smart organization, AI search, and collaboration tools.',
-    image:
-      'https://miro.medium.com/v2/resize:fit:1100/format:webp/0*uuViiiwM3J3So4EM.png',
+    image: '/blog/notebooklm-article.jpg',
     date: 'June 15, 2024',
     link: 'https://medium.com/@lochanabandara2003/best-supporter-of-students-notebooklm-baadf3eea425',
   },
@@ -45,7 +42,7 @@ export default function Blog() {
           aria-hidden="true"
           className="hidden xl:block vertical-marginalia font-mono text-[11px] tracking-[0.22em] text-ink-subtle opacity-55 absolute -left-10 top-0 select-none"
         >
-          03 · WRITING
+          04 · WRITING
         </span>
 
         <motion.div
@@ -56,7 +53,7 @@ export default function Blog() {
           className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12"
         >
           <div>
-            <p className="font-mono text-xs text-ink-subtle mb-3">03 / Writing</p>
+            <p className="font-mono text-xs text-ink-subtle mb-3">04 / Writing</p>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.6rem] tracking-tight text-ink">
               Articles on Medium
             </h2>
@@ -81,17 +78,17 @@ export default function Blog() {
               rel="noopener noreferrer"
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.45, delay: idx * 0.08, ease: EASE }}
               whileHover={{ y: -4 }}
               className="group relative gallery-plate gallery-plate-hover rounded-sm overflow-hidden flex flex-col"
             >
-              <div className="relative aspect-video bg-paper-recessed overflow-hidden border-b border-paper-border">
+              <div className="relative aspect-video bg-paper overflow-hidden border-b border-paper-border">
                 <Image
                   src={post.image}
                   alt={post.title}
                   fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                  className="object-cover mix-blend-multiply group-hover:scale-105 transition-transform duration-500 ease-out"
                 />
               </div>
 

@@ -62,8 +62,8 @@ This file is the source of truth for the visual style, positioning, codebase con
 ## 5. Version 1 Scope vs. Version 2 Roadmap
 
 ### Version 1 (Current)
-- **Included:** `Navbar`, `Hero` (typographic + `system_architecture.flow` card, no photo), `About` (USJ 2022–2026), `Skills` (4 capability pillars aligned to Data, AI/ML, Forward Deployed, and Core Engineering), `Blog` (3 Medium articles), `Contact`, `Footer`.
-- **Intentionally Omitted in v1:** `Projects` section, `Veracity Digital` Data Engineering internship entry, dedicated Client-Handling section, and `public/resume.pdf` CV download button.
+- **Included:** `Navbar`, `Hero` (typographic + `system_architecture.flow` card, no photo), `About` (USJ 2022–2026), `Skills` (4 capability pillars aligned to Data, AI/ML, Forward Deployed, and Core Engineering), `Projects` (3 curated projects with theme-matched sumi-e illustrations in `public/projects/`), `Blog` (3 Medium articles with theme-matched sumi-e illustrations in `public/blog/`), `Contact`, `Footer`, and `LB` Hanko-inspired `favicon.svg`.
+- **Intentionally Omitted in v1:** `Vouch AI` & End-to-End Data Pipeline case studies (awaiting user details), `Veracity Digital` Data Engineering internship entry, dedicated Client-Handling section, and `public/resume.pdf` CV download button.
 
 ### Version 2 (Planned Next)
 1. **Projects Section (`src/components/Projects.tsx`):** Add curated Data Engineering, AI/RAG, and Forward Deployed case studies (problem, architecture, measurable impact, tech stack, GitHub/live links) and restore `Projects` in `Navbar.tsx`.

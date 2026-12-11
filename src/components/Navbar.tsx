@@ -7,6 +7,7 @@ import { FiMenu, FiX } from 'react-icons/fi'
 const navItems = [
   { name: 'About', href: '#about' },
   { name: 'Skills', href: '#skills' },
+  { name: 'Projects', href: '#projects' },
   { name: 'Writing', href: '#blog' },
   { name: 'Contact', href: '#contact' },
 ]
